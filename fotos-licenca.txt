@@ -1,0 +1,32 @@
+Fotos de lâmina usadas no Pathonaut
+
+Todas vêm do Wikimedia Commons e foram recortadas e reduzidas. Os recortes seguem a mesma licença da foto original.
+Os diagnósticos são os informados pelos autores das fotos.
+
+foto-fssl1.webp: Sessile serrated adenoma 3 intermed mag.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Sessile_serrated_adenoma_3_intermed_mag.jpg
+foto-fssl2.webp: Sessile serrated adenoma 2 intermed mag.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Sessile_serrated_adenoma_2_intermed_mag.jpg
+foto-fssl3.webp: Sessile serrated adenoma2.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Sessile_serrated_adenoma2.jpg
+foto-fssl4.webp: Sessile serrated adenoma 3 low mag.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Sessile_serrated_adenoma_3_low_mag.jpg
+foto-fhip1.webp: Hyperplastic polyp2.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Hyperplastic_polyp2.jpg
+foto-fhip2.webp: Hyperplastic polyp1.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Hyperplastic_polyp1.jpg
+foto-fta1.webp: Tubular adenoma high mag.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Tubular_adenoma_high_mag.jpg
+foto-fta2.webp: Tubular adenoma 2 intermed mag.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Tubular_adenoma_2_intermed_mag.jpg
+foto-fta3.webp: Tubular adenoma 2 intermed mag.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Tubular_adenoma_2_intermed_mag.jpg
+foto-fnor1.webp: Tubular adenoma 2 intermed mag.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Tubular_adenoma_2_intermed_mag.jpg
+foto-fmel.webp: Melanosis coli high mag.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Melanosis_coli_high_mag.jpg
+foto-ftva1.webp: Tubulovillous adenoma.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Tubulovillous_adenoma.jpg
+foto-ftva2.webp: Tubulovillous adenoma.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Tubulovillous_adenoma.jpg
+foto-ftva3.webp: Tubulovillous adenoma.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Tubulovillous_adenoma.jpg
+foto-fvil1.webp: Villous adenoma1.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Villous_adenoma1.jpg
+foto-fvil2.webp: Villous adenoma1.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Villous_adenoma1.jpg
+foto-ftsa.webp: Traditional serrated adenoma intermed mag.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Traditional_serrated_adenoma_intermed_mag.jpg
+foto-finv1.webp: Low-grade colorectal adenocarcinoma, low mag.jpg. Autor: CoRus13. Licença: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Fonte: https://commons.wikimedia.org/wiki/File:Low-grade_colorectal_adenocarcinoma%2C_low_mag.jpg
+foto-finv2.webp: Colorectal adenocarcinoma - alt -- high mag.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_alt_--_high_mag.jpg
+foto-finv3.webp: Cecal adenocarcinoma.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Cecal_adenocarcinoma.jpg
+foto-fduo1.webp: Duodenal biopsy, intermed. mag.jpg. Autor: CoRus13. Licença: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Fonte: https://commons.wikimedia.org/wiki/File:Duodenal_biopsy%2C_intermed._mag.jpg
+foto-fduo2.webp: Duodenal biopsy, low mag.jpg. Autor: CoRus13. Licença: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Fonte: https://commons.wikimedia.org/wiki/File:Duodenal_biopsy%2C_low_mag.jpg
+foto-fcor1.webp: Normal gastric mucosa intermed mag.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Normal_gastric_mucosa_intermed_mag.jpg
+foto-fant1.webp: G cell hyperplasia - intermed mag.jpg. Autor: Nephron. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:G_cell_hyperplasia_-_intermed_mag.jpg
+foto-ffgp1.webp: Fundic gland polyp (1).jpg. Autor: KGH. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Fundic_gland_polyp_%281%29.jpg
+foto-ffgp2.webp: Fundic gland polyp (2).jpg. Autor: KGH. Licença: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Fundic_gland_polyp_%282%29.jpg
+foto-fghp1.webp: Histopathology of a gastric hyperplastic polyp.jpg. Autor: Groisman GM e colaboradores. Licença: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Fonte: https://commons.wikimedia.org/wiki/File:Histopathology_of_a_gastric_hyperplastic_polyp.jpg

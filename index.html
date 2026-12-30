@@ -47,6 +47,7 @@ nav button[aria-current=page]{color:var(--hem)}
 .uhead{border-radius:16px;padding:16px 16px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .uhead h2{margin:0;font-size:20px;line-height:1.15}
 .uhead p{margin:2px 0 0;opacity:.9;font-size:14px}
+.cap a{color:inherit}@media(max-width:699px){.pair.alto{grid-template-columns:1fr}}
 .tipo{display:inline-block;background:#fff;color:#2a1a5e;border-radius:999px;padding:2px 10px;font-size:12px;line-height:1.5;font-weight:700;margin-bottom:6px}.etp small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
 .path{display:flex;flex-direction:column;align-items:center;gap:16px;padding:48px 0 8px}
 .node{width:84px;height:88px;border:0;padding:0;background:none;display:block;position:relative;transition:transform .15s}
@@ -588,10 +589,13 @@ h2.s,.fl{font-size:18px;line-height:1.3}.lead{font-size:16px}
 <script src="macro-tecnica.js"></script>
 <script src="etapas.js"></script>
 <script src="apoio.js"></script>
+<script src="polipos-desenho.js"></script>
 <script src="revisao.js"></script>
 <script src="macroguia.js"></script>
 <script src="r1plus.js"></script>
 <script src="casos.js"></script>
+<script src="fotos.js"></script>
+<script src="polipos.js"></script>
 <script>
 {
 /* ---------- texto ---------- */
@@ -604,7 +608,7 @@ const T={yrl:['Ano', 'Year'],yall:['Todos', 'All'],starl:['Salvar questão', 'Sa
  check:['Verificar','Check'],cont:['Continuar','Continue'],right:['Correto!','Correct!'],wrongh:['Resposta correta:','Correct answer:'],
  flip:['Virar o cartão','Flip card'],knew:['Acertei','I knew it'],missed:['Errei','I missed it'],
  tv:['Verdadeiro','True'],fv:['Falso','False'],
- k_img:['Identifique na imagem','Identify the image'],k_tap:['Toque na pista','Tap the clue'],k_pair:['Compare','Compare'],k_multi:['Marque todas as corretas','Select all that apply'],
+ k_img:['Identifique na imagem','Identify the image'],k_tap:['Toque na pista','Tap the clue'],k_arr:['Arraste até o ponto certo','Drag to the right point'],k_pair:['Compare','Compare'],k_multi:['Marque todas as corretas','Select all that apply'],
  k_tf:['Verdadeiro ou falso','True or false'],k_mcq:['Escolha uma','Choose one'],k_flash:['Flashcard','Flashcard'],
  zoom:['Ampliar','Zoom'],close:['Fechar','Close'],
  combo:['seguidas','in a row'],
@@ -767,7 +771,8 @@ const draw={
   return s}
 };
 const cache={};
-function slide(k,seed=7){const id=k+seed;if(!cache[id])cache[id]=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(k)}">${draw[k](rng(seed*97+k.length))}</svg>`;return cache[id]}
+let semente=7;/* desenhos de VARIA mudam a cada questão; os outros são fixos */
+function slide(k,seed=(window.VARIA||[]).includes(k)?semente:7){const id=k+seed;if(!cache[id])cache[id]=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(k)}">${draw[k](rng(seed*97+k.length))}</svg>`;return cache[id]}
 
 /* ---------- conteúdo ---------- */
 const U=[
@@ -1182,7 +1187,7 @@ function drawRoute(from){
    [desenho, x e y do canto, lado do recorte] */
 const CAMPO={n1:['skin',90,0,150],n2:['colon',60,20,150],n3:['breastn',30,20,170],g1:['citnormal',60,10,200],g3:['citlsil',60,10,200],l3:['adenoma',60,20,150],l4:['adenoca',120,0,160],l1:['melanoma',60,0,200],l2:['bcc',100,10,170],l5:['idc',60,10,180],
  k2:['her2',90,40,120],k3:['imsox10',60,0,180],k4:['imck',60,0,180],h1:['er',90,40,120],h2:['ck',10,10,190],h4:['her2',90,40,120],l6:['er',90,40,120],h5:['mmr',10,0,190],v3:['ifrede',60,0,190],v4:['iflinear',60,0,190],v5:['ifmbggranular',60,10,190],l9:['papilifero',60,0,200],
- hc1:['nmfigado',70,20,180],hc2:['nmcalcio',60,10,200],bc1:['nmesofago',60,0,180],bc2:['adenoma',60,20,150],gc1:['citnormal',60,10,200],gc2:['cithsil',60,10,200],cc1:['cittireoide',60,10,200],cc2:['pequenascelulas',60,20,170],pc1:['apendagudo',60,30,180],tc1:['nevus',60,0,200],tc2:['fibroad',60,10,180],ic1:['ck',10,10,190],vc1:['ifmbggranular',60,10,190],
+ pl1:['pnorm',90,20,150],pl2:['pssl',60,60,150],pl3:['pavil',70,20,170],pl4:['padenoca',80,30,180],pl5:['ghip',60,20,180],pl6:['patub',60,40,150],pl7:['gfund',50,40,170],pl8:['patv',70,20,180],pl9:['fvil1',60,20,190],pl10:['ftva1',150,10,170],hc1:['nmfigado',70,20,180],hc2:['nmcalcio',60,10,200],bc1:['nmesofago',60,0,180],bc2:['adenoma',60,20,150],gc1:['citnormal',60,10,200],gc2:['cithsil',60,10,200],cc1:['cittireoide',60,10,200],cc2:['pequenascelulas',60,20,170],pc1:['apendagudo',60,30,180],tc1:['nevus',60,0,200],tc2:['fibroad',60,10,180],ic1:['ck',10,10,190],vc1:['ifmbggranular',60,10,190],
  t0:['nmgordura',50,10,200],t3:['skin',90,0,150],t4:['tecestria',60,10,200],hn0:['nmfigado',70,20,180],hn1:['colon',60,20,150],hn2:['caseoso',75,25,170],hn3:['granuloma',60,10,200],tp1:['nmrim',85,37,150],
  e1:['barrett',60,0,160],e2:['hpylori',80,10,130],e3:['vilos',60,0,170],tp2:['barrett',150,0,130],f1:['citmeso',60,10,200],f2:['cittireoide',60,10,200],f3:['pequenascelulas',60,20,170],p1:['apendagudo',60,30,180],x2:['macelipse',50,0,220]};
 /* ícone próprio das lições sem desenho: laboratório, per-operatório e necropsia */
@@ -1363,11 +1368,15 @@ let lente=null,lenteFim=0;
  app.addEventListener('click',e=>{if(Date.now()-lenteFim<350&&e.target.closest('.fig')){e.stopImmediatePropagation();e.preventDefault()}},true)}
 /* ---------- barra de arrastar: processamento e animação do artefato ---------- */
 let procV=0;
-function procHTML(){const p=window.PROC,x=p.passo(procV);return `<div class="proc"><div class="fig"><svg viewBox="0 0 320 200" role="img" aria-label="${esc(tx(x.t))}">${p.svg(procV)}</svg></div><p class="pst" aria-live="polite"><b>${Math.round(procV)+1}. ${esc(tx(x.t))}</b> ${esc(tx(x.p))}</p><input type="range" class="rg" id="procr" min="0" max="${p.n}" step="0.02" value="${procV}" aria-label="${Lx('Arraste do formol à eosina','Drag from formalin to eosin')}" aria-valuetext="${esc(tx(x.t))}"><p class="cap">${Lx('Arraste a barra para a frente e para trás. Desenho esquemático.','Drag the bar forwards and backwards. Schematic drawing.')}</p></div>`}
+const barraDe=()=>{const it=les&&les.q[les.i];return (window.BARRAS||{})[it&&it.wg]||window.PROC};
+/* na questão, o nome do ponto só aparece depois da resposta; a porcentagem fica à vista */
+function pstHTML(){const p=barraDe(),x=p.passo(procV),q=les.q[les.i].k==='arr'&&les.state==='ask';return q?(p.n===10?`<b>${esc(tx(x.p))}</b>`:''):`<b>${p===window.PROC?Math.round(procV)+1+'. ':''}${esc(tx(x.t))}</b> ${esc(tx(x.p))}`}
+function procHTML(){const p=barraDe(),x=p.passo(procV),q=les.q[les.i].k==='arr'&&les.state==='ask',n=q?Lx('Desenho que muda com a barra','Drawing that changes with the bar'):tx(x.t);return `<div class="proc"><div class="fig"><svg viewBox="0 0 320 200" role="img" aria-label="${esc(n)}">${p.svg(procV)}</svg></div><p class="pst" aria-live="polite">${pstHTML()}</p><input type="range" class="rg" id="procr" min="0" max="${p.n}" step="0.02" value="${procV}" ${les.state!=='ask'&&les.q[les.i].k==='arr'?'disabled':''} aria-label="${esc(p.rot?tx(p.rot):Lx('Arraste do formol à eosina','Drag from formalin to eosin'))}" aria-valuetext="${esc(n)}"><p class="cap">${Lx('Arraste a barra para a frente e para trás. Desenho esquemático.','Drag the bar forwards and backwards. Schematic drawing.')}</p></div>`}
 function animLiga(){const a=app.querySelector('.anim');if(!a||a.dataset.lig)return;a.dataset.lig=1;const g=a.querySelector('.anr'),c=a.querySelector('.ancx');if(!g)return;if(!c.getAnimations||reduceMo()){g.remove();return}
  const segue=()=>{if(!a.isConnected||g.dataset.mao)return;const s=c.getAnimations({subtree:true}),t=Math.max(1,...s.map(x=>x.effect.getComputedTiming().endTime));if(!s.length)return;const n=Math.max(...s.map(x=>x.currentTime||0));g.value=Math.min(1,n/t);if(n<t)requestAnimationFrame(segue)};requestAnimationFrame(segue);a._segue=()=>{delete g.dataset.mao;requestAnimationFrame(segue)}}
 app.addEventListener('input',e=>{const t=e.target;
- if(t.id==='procr'){procV=+t.value;const p=window.PROC,x=p.passo(procV),b=t.closest('.proc'),s=b.querySelector('svg');s.innerHTML=p.svg(procV);const n=tx(x.t);if(s.getAttribute('aria-label')!==n){s.setAttribute('aria-label',n);t.setAttribute('aria-valuetext',n);b.querySelector('.pst').innerHTML=`<b>${Math.round(procV)+1}. ${esc(n)}</b> ${esc(tx(x.p))}`}}
+ if(t.id==='procr'){procV=+t.value;const p=barraDe(),b=t.closest('.proc'),sv=b.querySelector('svg'),q=les.q[les.i].k==='arr';sv.innerHTML=p.svg(procV);const n=pstHTML(),h=b.querySelector('.pst');if(h.innerHTML!==n)h.innerHTML=n;if(!q){const m=tx(p.passo(procV).t);sv.setAttribute('aria-label',m);t.setAttribute('aria-valuetext',m)}
+  else{t.setAttribute('aria-valuetext',Math.round(procV/p.n*100)+'%');if(les.state==='ask'){les.sel=procV;const c=document.getElementById('chk');if(c)c.disabled=false;const w=app.querySelector('.why0');if(w)w.remove()}}}
  if(t.classList.contains('anr')){t.dataset.mao=1;const s=t.closest('.anim').querySelector('.ancx').getAnimations({subtree:true}),m=Math.max(1,...s.map(x=>x.effect.getComputedTiming().endTime));s.forEach(x=>{x.pause();x.currentTime=t.value*m*.999})}});
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.reforco){const k=b.dataset.reforco,q=doAssunto(k,5);if(q.length)startLesson(q,{title:[assNome(k),assNome(k)],rev:true,ref:1});return}
@@ -1376,7 +1385,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 /* ordem nova das alternativas; a certa nunca volta para o lugar em que estava */
 function novaOrdem(c,ant){const n=c.o.length,um=!Array.isArray(c.a),p=ant?(um?ant.indexOf(c.a):-1):um?(S.lp||{})[c.id]:undefined;let o,k=0;do{o=shuffle(c.o.map((_,i)=>i))}while(++k<30&&(um?o.indexOf(c.a)===p:ant&&o.join()===ant.join()));if(um){S.lp=S.lp||{};S.lp[c.id]=o.indexOf(c.a)}return o}
-function refaz(it){const c={...it,refaz:1};if(c.k==='pair'){c.imgs=[c.imgs[1],c.imgs[0]];c.a=1-c.a}if(c.ord)c.ord=novaOrdem(c,c.ord);return c}
+function refaz(it){const c={...it,refaz:1,sd:1+Math.floor(Math.random()*9999)};if(c.k==='pair'){c.imgs=[c.imgs[1],c.imgs[0]];c.a=1-c.a}if(c.ord)c.ord=novaOrdem(c,c.ord);return c}
 /* a tela "Aprenda" da mesma lição que mais fala do assunto da questão */
 function telaDe(it){if(it._tl!==undefined)return it._tl;let r=null;const w=s=>new Set(String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]{5,}/g)||[]);const pt=a=>Array.isArray(a)?a[0]:a||'';
  for(const u of U)for(const l of u.L){if(!(l.items||[]).some(x=>x.id===it.id))continue;const q=w([pt(it.q),pt(it.ex),pt(it.f),pt(it.b),...(it.o||[]).map(pt)].join(' '));let m=0;l.items.forEach(x=>{if(x.k!=='learn'||(x.pl&&!x.pl.includes(pk())))return;let n=0;w([pt(x.h),...x.p.map(pt)].join(' ')).forEach(z=>{if(q.has(z))n++});if(n>m){m=n;r=x}})}
@@ -1384,15 +1393,18 @@ function telaDe(it){if(it._tl!==undefined)return it._tl;let r=null;const w=s=>ne
 function reverHTML(it){const x=it.refaz&&telaDe(it);if(!x)return '';return `<details class="rever"><summary>${Lx('Rever antes de responder','Review before answering')}</summary><b>${esc(tx(x.h))}</b>${x.img&&x.img!==it.img?`<div class="fig">${slide(x.img)}</div>`:''}<ul>${x.p.map(p=>`<li>${esc(tx(p))}</li>`).join('')}</ul></details>`}
 function animHTML(id){const k=(window.ANIMQ||{})[id],a=k&&window.ANIMX[k];if(!a)return '';return `<div class="anim" data-an="${k}"><div class="ancx"><svg viewBox="0 0 320 150" role="img" aria-label="${esc(tx(a.p[0]))}">${a.v}</svg></div><input type="range" class="rg anr" min="0" max="1" step="0.005" value="0" aria-label="${Lx('Arraste para ver o artefato se formar','Drag to watch the artefact form')}"><p>${esc(tx(a.p[0]))}</p><p>${esc(tx(a.p[1]))}</p><button class="btn ghost sm" id="anre">${Lx('Ver de novo','Play again')}</button></div>`}
 function startLesson(items,meta){
- const q=items.map(it=>{const c={...it};if(meta.rev||S.miss[c.id])c.refaz=1;if(c.k==='pair'&&Math.random()<.5){c.imgs=[c.imgs[1],c.imgs[0]];c.a=1-c.a}if(['qb','mcq','img','multi','tap'].includes(c.k))c.ord=novaOrdem(c);return c});venceu=[];procV=0;
+ if(meta.lesson&&OWN[meta.lesson].l.emb)items=shuffle([...items]);
+ Object.keys(cache).forEach(k=>{if((window.VARIA||[]).some(v=>k.startsWith(v)))delete cache[k]});
+ const q=items.map(it=>{const c={...it,sd:1+Math.floor(Math.random()*9999)};if(meta.rev||S.miss[c.id])c.refaz=1;if(c.k==='pair'&&Math.random()<.5){c.imgs=[c.imgs[1],c.imgs[0]];c.a=1-c.a}if(['qb','mcq','img','multi','tap'].includes(c.k))c.ord=novaOrdem(c);return c});venceu=[];procV=0;
  les={q,i:0,sel:null,flip:false,state:'ask',right:0,total:0,streak:0,best:0,t0:Date.now(),meta,retry:new Set(),seen:0,n0:q.length};
  view='lesson';render();
 }
 function figOf(it){return it.img&&draw[it.img]?`<div class="fig">${slide(it.img)}<button class="zoom" data-zoom="${it.img}">${L('zoom')}</button></div><p class="cap">${capOf(it.img)}</p>`:''}
-function capOf(k){if((window.CITX||[]).includes(k))return S.lang==='en'?'Schematic drawing, Papanicolaou stain':'Ilustração esquemática, coloração de Papanicolaou';if((window.TECX||[]).includes(k))return S.lang==='en'?'Schematic drawing':'Desenho esquemático';if(k==='esquemaimuno')return S.lang==='en'?'Diagram of the technique: the number above each column is the step':'Esquema da técnica: o número em cima de cada coluna é o passo';if((window.IFX||[]).includes(k))return S.lang==='en'?'Schematic drawing, direct immunofluorescence (green = deposit)':'Ilustração esquemática, imunofluorescência direta (verde = depósito)';return IHCIMG.includes(k)?(S.lang==='en'?'Schematic drawing, immunohistochemistry (brown = positive)':'Ilustração esquemática, imuno-histoquímica (marrom = positivo)'):(S.lang==='en'?'Schematic drawing, H&amp;E':'Ilustração esquemática, HE')}
+function capOf(k){const fo=(window.FOTOS||{})[k];if(fo)return `${Lx('Foto','Photo')}: ${esc(fo.a)}, <a href="${fo.l}" target="_blank" rel="noopener">${fo.n}</a>${view==='lesson'&&les.state==='ask'&&les.q[les.i].k!=='learn'?'':`, <a href="${fo.u}" target="_blank" rel="noopener">Wikimedia Commons</a>`} (${Lx('recortada','cropped')})`;if((window.CITX||[]).includes(k))return S.lang==='en'?'Schematic drawing, Papanicolaou stain':'Ilustração esquemática, coloração de Papanicolaou';if((window.TECX||[]).includes(k))return S.lang==='en'?'Schematic drawing':'Desenho esquemático';if(k==='esquemaimuno')return S.lang==='en'?'Diagram of the technique: the number above each column is the step':'Esquema da técnica: o número em cima de cada coluna é o passo';if((window.IFX||[]).includes(k))return S.lang==='en'?'Schematic drawing, direct immunofluorescence (green = deposit)':'Ilustração esquemática, imunofluorescência direta (verde = depósito)';return IHCIMG.includes(k)?(S.lang==='en'?'Schematic drawing, immunohistochemistry (brown = positive)':'Ilustração esquemática, imuno-histoquímica (marrom = positivo)'):(S.lang==='en'?'Schematic drawing, H&amp;E':'Ilustração esquemática, HE')}
 function renderLesson(){
- const it=les.q[les.i],n0=les.n0||les.q.length,pct=Math.min(100,Math.round(les.i/n0*100)),lnum=les.i<n0?`${les.i+1}/${n0}`:`${Lx('Refazer','Redo')} ${les.i-n0+1}/${les.q.length-n0}`;
- if(it.k==='learn'){let body=`<p class="kind">${L('k_learn')}</p><h1 class="q">${esc(tx(it.h))}</h1>`;if(it.wg==='proc'&&window.PROC)body+=procHTML();else if(it.img)body+=`<div class="fig">${slide(it.img)}<button class="zoom" data-zoom="${it.img}">${L('zoom')}</button></div><p class="cap">${capOf(it.img)}</p>`;body+=`<ul class="learn">${it.p.map(x=>`<li>${esc(tx(x))}</li>`).join('')}</ul>${refHTML(it)}${repHTML(it)}<button class="sair" id="quit2">${L('leave')}</button>`;
+ const it=les.q[les.i];semente=it.sd||7;if(les.pvi!==les.i){les.pvi=les.i;procV=0}
+ const n0=les.n0||les.q.length,pct=Math.min(100,Math.round(les.i/n0*100)),lnum=les.i<n0?`${les.i+1}/${n0}`:`${Lx('Refazer','Redo')} ${les.i-n0+1}/${les.q.length-n0}`;
+ if(it.k==='learn'){let body=`<p class="kind">${L('k_learn')}</p><h1 class="q">${esc(tx(it.h))}</h1>`;if(it.wg)body+=procHTML();else if(it.img)body+=`<div class="fig">${slide(it.img)}<button class="zoom" data-zoom="${it.img}">${L('zoom')}</button></div><p class="cap">${capOf(it.img)}</p>`;body+=`<ul class="learn">${it.p.map(x=>`<li>${esc(tx(x))}</li>`).join('')}</ul>${refHTML(it)}${repHTML(it)}<button class="sair" id="quit2">${L('leave')}</button>`;
   app.innerHTML=`<div class="lesson"><div class="ltop"><button class="x" id="quit" aria-label="${L('close')}">${I.x}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="lnum">${lnum}</span><span class="combo"></span></div><div class="lbody">${body}</div><div class="foot">${canBack()?`<div class="row2"><button class="btn ghost" id="lprev">${L('goback')}</button><button class="btn" id="next">${L('gotit')}</button></div>`:`<button class="btn" id="next">${L('gotit')}</button>`}</div></div>`;return}
  let body=it.k==='qb'?`<p class="kind kr"><span>${L('k_'+it.k)}${it.area?' · '+esc(it.area):''}</span>${starBtn(it.id)}</p>`:`<p class="kind">${L('k_'+it.k)}</p>`;
  if(canBack())body=`<button class="back" id="lprev">${I.chevL}${L('reread')}</button>`+body;
@@ -1403,19 +1415,20 @@ function renderLesson(){
  const mark=(i)=>{if(les.state==='ask')return '';const ok=Array.isArray(it.a)?it.a.includes(i):it.a===i;if(ok)return 'good';const s=les.sel;return (Array.isArray(s)?s.includes(i):s===i)?'wrong':''};
  if(it.k==='img'||it.k==='mcq'||it.k==='qb'){body+=optsHTML(it,les.sel,les.state!=='ask',les.state==='ask');if(les.state!=='ask')body+=sumHTML(it)}
  if(it.k==='tap')body+=tapHTML(it);
+ if(it.k==='arr')body+=procHTML();
  if(it.k==='multi'){const s=les.sel||[];body+=`<div class="opts">${(it.ord||it.o.map((_,i)=>i)).map(i=>`<button class="opt ${mark(i)}" data-multi="${i}" aria-pressed="${s.includes(i)}"><span class="k">${s.includes(i)?'✓':''}</span>${esc(tx(it.o[i]))}</button>`).join('')}</div>`}
  if(it.k==='tf')body+=`<div class="opts">${[[true,L('tv')],[false,L('fv')]].map(([v,lb],i)=>{let c='';if(les.state!=='ask'){if(v===it.a)c='good';else if(les.sel===v)c='wrong'}return `<button class="opt ${c}" data-tf="${v}" aria-pressed="${les.sel===v}"><span class="k">${i+1}</span>${lb}</button>`}).join('')}</div>`;
- if(it.k==='pair')body+=`<div class="pair">${it.imgs.map((im,i)=>{let c='';if(les.state!=='ask'){if(i===it.a)c='good';else if(les.sel===i)c='wrong'}return `<button class="pick ${c}" data-opt="${i}" aria-pressed="${les.sel===i}">${slide(im)}<span>${i?'B':'A'}</span></button>`}).join('')}</div><p class="cap">${S.lang==='en'?'Tap an image to choose it. Schematic drawings.':'Toque numa imagem para escolher. Ilustrações esquemáticas.'}</p>`;
+ if(it.k==='pair')body+=`<div class="pair${(window.FOTOS||{})[it.imgs[0]]?' alto':''}">${it.imgs.map((im,i)=>{let c='';if(les.state!=='ask'){if(i===it.a)c='good';else if(les.sel===i)c='wrong'}return `<button class="pick ${c}" data-opt="${i}" aria-pressed="${les.sel===i}">${slide(im)}<span>${i?'B':'A'}</span></button>`}).join('')}</div><p class="cap">${(window.FOTOS||{})[it.imgs[0]]?Lx('Toque numa imagem para escolher. ','Tap an image to choose it. ')+'A: '+capOf(it.imgs[0])+'. B: '+capOf(it.imgs[1]):S.lang==='en'?'Tap an image to choose it. Schematic drawings.':'Toque numa imagem para escolher. Ilustrações esquemáticas.'}</p>`;
  if(it.k==='flash')body+=les.flip?`<h1 class="q" style="margin-bottom:12px">${esc(tx(it.f))}</h1><div class="card back">${esc(tx(it.b))}</div>`:`<button class="card" id="flip" style="width:100%">${esc(tx(it.f))}</button>`;
  if(les.state!=='ask')body+=refHTML(it)+repHTML(it);
  let foot;
  if(les.state==='ask'){
   if(it.k==='flash'&&les.flip&&les.meta.rev){const r=S.srs[it.id];foot=`<div class="rate4">${[[0,Lx('Errei','Again')],[1,Lx('Difícil','Hard')],[2,Lx('Bom','Good')],[3,Lx('Fácil','Easy')]].map(([q,lb])=>`<button class="r${q}" data-rate="${q}">${lb}<small>${ivLabel(nextSR(r,q>0,q).iv)}</small></button>`).join('')}</div>`}
   else if(it.k==='flash')foot=les.flip?`<div class="row2"><button class="btn ghost" data-self="0">${L('missed')}</button><button class="btn" data-self="1">${L('knew')}</button></div>`:`<button class="btn" id="flipb">${L('flip')}</button>`;
-  else{const can=it.k==='multi'?(les.sel||[]).length>0:les.sel!==null;foot=`${can?'':`<p class="why0">${it.k==='multi'?Lx('Marque uma ou mais alternativas para verificar.','Select one or more options to check.'):it.k==='tap'?Lx('Toque na figura para marcar.','Tap the figure to mark it.'):Lx('Escolha uma resposta para verificar.','Choose an answer to check.')}</p>`}<button class="btn" id="chk" ${can?'':'disabled'}>${L('check')}</button>`}
+  else{const can=it.k==='multi'?(les.sel||[]).length>0:les.sel!==null;foot=`${can?'':`<p class="why0">${it.k==='multi'?Lx('Marque uma ou mais alternativas para verificar.','Select one or more options to check.'):it.k==='tap'?Lx('Toque na figura para marcar.','Tap the figure to mark it.'):it.k==='arr'?Lx('Arraste a barra para responder.','Drag the bar to answer.'):Lx('Escolha uma resposta para verificar.','Choose an answer to check.')}</p>`}<button class="btn" id="chk" ${can?'':'disabled'}>${L('check')}</button>`}
  }else{
   const ok=les.state==='ok';
-  let ans='';if(!ok&&it.k!=='flash'){if(it.k==='tf')ans=it.a?L('tv'):L('fv');else if(it.k==='pair')ans=it.a?'B':'A';else if(it.k==='multi')ans=it.a.map(i=>tx(it.o[i])).join(', ');else ans=tx(it.o[it.a])}
+  let ans='';if(!ok&&it.k!=='flash'){if(it.k==='tf')ans=it.a?L('tv'):L('fv');else if(it.k==='pair')ans=it.a?'B':'A';else if(it.k==='arr')ans=tx(it.r);else if(it.k==='multi')ans=it.a.map(i=>tx(it.o[i])).join(', ');else ans=tx(it.o[it.a])}
   if(it.w)ans='';const exl=animHTML(it.id)+jeitoHTML(it)+(it.w?'':(it.ex?`<p>${esc(tx(it.ex))}</p>`:''));
   foot=`<div class="fb"><div class="fh">${PATO.face(ok?'acertou':'errou',60)}<h3>${ok?L('right'):(it.k==='flash'?(S.lang==='en'?'It will come back soon':'Ele volta em breve'):(it.w?(S.lang==='en'?'Not quite':'Não foi dessa vez'):L('wrongh')))}</h3></div>${ans?`<p><b>${esc(ans)}</b></p>`:''}${exl}${it.w?`<p>${S.lang==='en'?'Scroll up to see why each option is right or wrong.':'Veja acima por que cada alternativa está certa ou errada.'}</p>`:''}</div><button class="btn" id="next">${L('cont')}</button>`;
  }
@@ -1443,6 +1456,7 @@ function record(id,ok,q,sel){
 function check(){
  const it=les.q[les.i];let ok;
  if(it.k==='multi'){const s=[...(les.sel||[])].sort().join();ok=s===[...it.a].sort().join()}
+ else if(it.k==='arr')ok=les.sel>=it.faixa[0]&&les.sel<=it.faixa[1];
  else ok=les.sel===it.a;
  grade(ok);
 }

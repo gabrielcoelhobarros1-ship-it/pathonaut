@@ -47,6 +47,7 @@ nav button[aria-current=page]{color:var(--hem)}
 .uhead{border-radius:16px;padding:16px 16px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .uhead h2{margin:0;font-size:20px;line-height:1.15}
 .uhead p{margin:2px 0 0;opacity:.9;font-size:14px}
+.tipo{display:inline-block;background:#fff;color:#2a1a5e;border-radius:999px;padding:2px 10px;font-size:12px;line-height:1.5;font-weight:700;margin-bottom:6px}.etp small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
 .path{display:flex;flex-direction:column;align-items:center;gap:16px;padding:48px 0 8px}
 .node{width:84px;height:88px;border:0;padding:0;background:none;display:block;position:relative;transition:transform .15s}
 .node>svg{width:100%;height:100%;display:block;overflow:visible}
@@ -590,6 +591,7 @@ h2.s,.fl{font-size:18px;line-height:1.3}.lead{font-size:16px}
 <script src="revisao.js"></script>
 <script src="macroguia.js"></script>
 <script src="r1plus.js"></script>
+<script src="casos.js"></script>
 <script>
 {
 /* ---------- texto ---------- */
@@ -1054,6 +1056,10 @@ function stages(){
  const out=(T0[S.prof]||T0.grad||[]).map(e=>{const L=e.ids.filter(ok).map(id=>(used[id]=1,OWN[id].l));return {t:e.t,d:e.d,color:e.color,soon:L.length&&L.every(l=>OWN[l.id].u.soon)?1:0,L}}).filter(e=>e.L.length);
  U.forEach(u=>{if(!shown(u))return;const L=u.L.filter(l=>shown(l)&&!used[l.id]);if(L.length)out.push({t:u.t,d:u.d,color:u.color,soon:u.soon,L})});
  return out}
+/* micro, macro ou laboratório: o tipo é da lição (micro quando não está na lista) e a etapa mostra o conjunto */
+const TIPO={};[['lab','lb1 lb2 lb3 lb4 t0 t1 t2 t3 t4'],['macro','x1 x2 x3 x4 x5'],['ambos','o1 fz1 fz2 fz3 fz4 nc1 nc2']].forEach(([k,v])=>v.split(' ').forEach(i=>TIPO[i]=k));
+const TIPOS={micro:['Microscopia','Microscopy'],macro:['Macroscopia','Gross'],ambos:['Macro e micro','Gross and micro'],lab:['Laboratório','Laboratory']};
+const tipoL=l=>TIPO[l.id]||'micro',tipoE=e=>{const t=new Set(e.L.map(tipoL));return t.size>1?'ambos':[...t][0]};
 /* áreas do banco na mesma progressão */
 const areaSort=lv=>{const o=(window.AREAORD||{})[lv]||[],i=x=>{const n=o.indexOf(x);return n<0?99:n};return (a,b)=>i(a)-i(b)||a.localeCompare(b,'pt')};
 var SCR={};const LVS={grad:['Graduação','Med student'],r1:['R1','R1'],r2:['R2','R2'],r3:['R3','R3'],pat:['Patologista','Pathologist'],sub:['Subespecialista','Subspecialist']};const lvs=()=>tx(LVS[S.prof]||PROF[S.prof].t);
@@ -1176,6 +1182,7 @@ function drawRoute(from){
    [desenho, x e y do canto, lado do recorte] */
 const CAMPO={n1:['skin',90,0,150],n2:['colon',60,20,150],n3:['breastn',30,20,170],g1:['citnormal',60,10,200],g3:['citlsil',60,10,200],l3:['adenoma',60,20,150],l4:['adenoca',120,0,160],l1:['melanoma',60,0,200],l2:['bcc',100,10,170],l5:['idc',60,10,180],
  k2:['her2',90,40,120],k3:['imsox10',60,0,180],k4:['imck',60,0,180],h1:['er',90,40,120],h2:['ck',10,10,190],h4:['her2',90,40,120],l6:['er',90,40,120],h5:['mmr',10,0,190],v3:['ifrede',60,0,190],v4:['iflinear',60,0,190],v5:['ifmbggranular',60,10,190],l9:['papilifero',60,0,200],
+ hc1:['nmfigado',70,20,180],hc2:['nmcalcio',60,10,200],bc1:['nmesofago',60,0,180],bc2:['adenoma',60,20,150],gc1:['citnormal',60,10,200],gc2:['cithsil',60,10,200],cc1:['cittireoide',60,10,200],cc2:['pequenascelulas',60,20,170],pc1:['apendagudo',60,30,180],tc1:['nevus',60,0,200],tc2:['fibroad',60,10,180],ic1:['ck',10,10,190],vc1:['ifmbggranular',60,10,190],
  t0:['nmgordura',50,10,200],t3:['skin',90,0,150],t4:['tecestria',60,10,200],hn0:['nmfigado',70,20,180],hn1:['colon',60,20,150],hn2:['caseoso',75,25,170],hn3:['granuloma',60,10,200],tp1:['nmrim',85,37,150],
  e1:['barrett',60,0,160],e2:['hpylori',80,10,130],e3:['vilos',60,0,170],tp2:['barrett',150,0,130],f1:['citmeso',60,10,200],f2:['cittireoide',60,10,200],f3:['pequenascelulas',60,20,170],p1:['apendagudo',60,30,180],x2:['macelipse',50,0,220]};
 /* ícone próprio das lições sem desenho: laboratório, per-operatório e necropsia */
@@ -1198,7 +1205,8 @@ function renderPath(){
  let h=`<div class="goal">${ring(g,S.goal)}<div><b>${L('goal')}</b><small>${g} ${L('goalx')} ${S.goal}</small></div></div><div class="lvl"><span>${L('lvlis')} <b>${esc(lvs())}</b></span><button class="back" id="chprof">${L('chg')}</button></div>`;
  h+='<div class="space">';
  ST.forEach((u,ui)=>{const lk=!u.soon&&u.L.every(l=>!unitOpen(OWN[l.id].u)),dn=u.L.filter(l=>S.done[l.id]).length;
-  h+=`<section class="unit"><div class="uhead" style="background:${u.soon?'#7a7189':u.color}"><div><h2>${u.soon?'':++nst+'. '}${tx(u.t)}</h2><p>${tx(u.d)}</p></div>${u.soon?`<b>${L('soon')}</b>`:(lk?I.lock.replace('#9a91aa','#fff').replace('<svg ','<svg width="28" height="28" '):`<b>${dn}/${u.L.length}</b>`)}</div><div class="path">`;
+  h+=`<section class="unit"><div class="uhead" style="background:${u.soon?'#7a7189':u.color}"><div><span class="tipo">${tx(TIPOS[tipoE(u)])}</span><h2>${u.soon?'':++nst+'. '}${tx(u.t)}</h2><p>${tx(u.d)}</p></div>${u.soon?`<b>${L('soon')}</b>`:(lk?I.lock.replace('#9a91aa','#fff').replace('<svg ','<svg width="28" height="28" '):`<b>${dn}/${u.L.length}</b>`)}</div><div class="path">`;
+  const mix=new Set(u.L.map(tipoL)).size>1;
   u.L.forEach((l,i)=>{
    const off=[0,-56,0,56][(i+ui)%4];
    const ow=OWN[l.id].u,open=unitOpen(ow),done=S.done[l.id],isCur=l.id===cur;
@@ -1206,7 +1214,7 @@ function renderPath(){
    const st=!open?'lock':(done?'done':(isCur?'cur':'open'));
    h+=`<div class="stop ${l.id===stop?'cur':''}" style="transform:translateX(${off}px)">
    <button class="node ${cls}" data-les="${l.id}" aria-label="${esc(tx(l.t))}">${isCur?`<span class="bubble">${L('start')}</span>`:''}${PATO.planet((st!=='lock'&&campo(l.id))||(LICO[l.id]||(c=>organIcon(ow.cell,c)))(st==='lock'?'#3a3178':u.color),u.color,shade(u.color),st,np++)}</button>
-   <span class="nlabel">${esc(tx(l.t))}${l.norm?`<small>${esc(tx(PROF[S.prof].n))}</small>`:''}</span></div>`;
+   <span class="nlabel">${esc(tx(l.t))}${l.norm?`<small>${esc(tx(PROF[S.prof].n))}</small>`:''}${mix?`<small class="tl">${tx(TIPOS[tipoL(l)])}</small>`:''}</span></div>`;
   });
   h+=`</div></section>`;
  });
@@ -1988,7 +1996,7 @@ const caixa=(cls,filhos,tag)=>{const d=document.createElement(tag||'div');d.clas
 const frag=h=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
 let listaY=0,listaV='',grupos=new Set(),nCol=0,vigia=null;
 const etapas=()=>stages().filter(e=>!e.soon);
-function etpsHTML(){const cur=curId();return `<div class="etps">${etapas().map((e,i)=>{const n=e.L.length,d=e.L.filter(l=>S.done[l.id]).length;return `<button class="etp" data-etp="${i}" ${e.L.some(l=>l.id===cur)?'aria-current="true"':''}><span>${i+1}. ${esc(tx(e.t))}</span><em>${d}/${n}</em><span class="pbar"><i style="width:${n?d/n*100:0}%"></i></span></button>`}).join('')}</div>`}
+function etpsHTML(){const cur=curId();return `<div class="etps">${etapas().map((e,i)=>{const n=e.L.length,d=e.L.filter(l=>S.done[l.id]).length;return `<button class="etp" data-etp="${i}" ${e.L.some(l=>l.id===cur)?'aria-current="true"':''}><span>${i+1}. ${esc(tx(e.t))}<small>${tx(TIPOS[tipoE(e)])}</small></span><em>${d}/${n}</em><span class="pbar"><i style="width:${n?d/n*100:0}%"></i></span></button>`}).join('')}</div>`}
 /* prévia da lição sob o mouse */
 function prevHTML(id){const o=OWN[id];if(!o)return '';const its=o.l.items.filter(i=>!i.pl||i.pl.includes(pk())),a=its.filter(i=>i.k==='learn').length,q=its.length-a,op=lesOpen(o.l),dn=S.done[id];
  return `<small>${!op?Lx('Premium','Premium'):dn?Lx('Concluída','Done'):id===curId()?Lx('Próxima lição','Next lesson'):Lx('Ainda não feita','Not done yet')}</small><b>${esc(tx(o.l.t))}</b><p>${a?`${a} ${a===1?Lx('explicação','explanation'):Lx('explicações','explanations')} · `:''}${q} ${q===1?Lx('questão','question'):Lx('questões','questions')}</p><button class="btn ${dn||!op?'ghost':''}" data-les="${id}">${!op?Lx('Ver Premium','See Premium'):dn?L('again'):L('start')}</button>`}

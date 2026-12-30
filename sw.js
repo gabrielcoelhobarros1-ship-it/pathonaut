@@ -1,5 +1,5 @@
 // Service worker do Pathonaut: guarda o app no aparelho para abrir sem internet.
-const CACHE = 'pathonaut-855612ede9';
+const CACHE = 'pathonaut-be6a72d122';
 const ASSETS = ["./", "./apoio.js", "./apple-touch-icon.png", "./atkinson-400.woff2", "./atkinson-700.woff2", "./banco-po.js", "./banco.js", "./bases-imuno.js", "./etapas.js", "./favicon-48.png", "./fontes-licenca.txt", "./icon-192.png", "./icon-512.png", "./imunologia.js", "./index.html", "./macro-tecnica.js", "./macroguia.js", "./manifest.webmanifest", "./pato.js", "./pista.js", "./r1plus.js", "./revisao.js", "./rubik.woff2"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

@@ -2044,7 +2044,7 @@ function mesa(){
   if(fig||dots){const cap=fig&&fig.nextElementSibling&&fig.nextElementSibling.classList.contains('cap')?fig.nextElementSibling:null;
    const A=caixa('lcola',[fig,cap,dots]),B=caixa('lcolb',[...b.children]);b.append(...(dots&&!fig?[B,A]:[A,B]));b.classList.add('lduas');if(dots)b.classList.add('prova');if(fig)b.classList.add('cfig')}
   const n=app.querySelectorAll('button[data-opt],button[data-tf],button[data-multi]').length,ask=view==='exam'||les.state==='ask',ir=!ft.querySelector('.rate4,[data-self]');
-  if(ft&&ir){const w=ft.querySelector('.why0'),t=ask&&!n&&view==='lesson'&&les.q[les.i].k==='tap'?`<b>Enter</b> ${Lx('verifica','checks')}`:ask&&n?`<b>1</b> ${Lx('a','to')} <b>${n}</b> ${Lx('escolhem','choose')} · <b>Enter</b> ${view==='exam'?Lx('avança','moves on'):Lx('verifica','checks')}`:`<b>Enter</b> ${Lx('continua','continues')}`,bk=view==='lesson'&&canBack()?` · <b>⌫</b> ${Lx('volta','goes back')}`:'';
+  if(ft&&ir){const w=ft.querySelector('.why0'),t=ask&&!n&&view==='lesson'&&les.q[les.i].k==='tap'?`<b>Enter</b> ${Lx('verifica','checks')}`:ask&&n?`<b>1</b> ${Lx('a','to')} <b>${n}</b> ${Lx('escolhem','choose')} · <b>Enter</b> ${view==='exam'?Lx('avança','moves on'):Lx('verifica','checks')}`:`<b>Enter</b> ${Lx('continua','continues')}`,bk=view==='lesson'&&canBack()?` · <b>Backspace</b> ${Lx('volta','goes back')}`:'';
    if(!ft.querySelector('.fb,.warnx')){const k=frag(`<span class="kbd">${t}${bk}</span>`);if(w){w.append(document.createElement('br'),k)}else ft.prepend(k)}}
   return}
  if(!pg)return;

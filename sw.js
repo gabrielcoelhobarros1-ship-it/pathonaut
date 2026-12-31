@@ -1,5 +1,5 @@
 // Service worker do Pathonaut: guarda o app no aparelho para abrir sem internet.
-const CACHE = 'pathonaut-5d07e2c8b1';
+const CACHE = 'pathonaut-937a9f6e70';
 const ASSETS = ["./", "./apoio.js", "./apple-touch-icon.png", "./atkinson-400.woff2", "./atkinson-700.woff2", "./banco-po.js", "./banco.js", "./bases-imuno.js", "./casos.js", "./etapas.js", "./favicon-48.png", "./fontes-licenca.txt", "./foto-fant1.webp", "./foto-fcor1.webp", "./foto-fduo1.webp", "./foto-fduo2.webp", "./foto-ffgp1.webp", "./foto-ffgp2.webp", "./foto-fghp1.webp", "./foto-fhip1.webp", "./foto-fhip2.webp", "./foto-finv1.webp", "./foto-finv2.webp", "./foto-finv3.webp", "./foto-fmel.webp", "./foto-fnor1.webp", "./foto-fssl1.webp", "./foto-fssl2.webp", "./foto-fssl3.webp", "./foto-fssl4.webp", "./foto-fta1.webp", "./foto-fta2.webp", "./foto-fta3.webp", "./foto-ftsa.webp", "./foto-ftva1.webp", "./foto-ftva2.webp", "./foto-ftva3.webp", "./foto-fvil1.webp", "./foto-fvil2.webp", "./fotos-licenca.txt", "./fotos.js", "./icon-192.png", "./icon-512.png", "./imunologia.js", "./index.html", "./macro-tecnica.js", "./macroguia.js", "./manifest.webmanifest", "./pato.js", "./pista.js", "./polipos-desenho.js", "./polipos.js", "./r1plus.js", "./revisao.js", "./rubik.woff2"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

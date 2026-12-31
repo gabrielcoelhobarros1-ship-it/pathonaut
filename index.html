@@ -67,6 +67,7 @@ nav button[aria-current=page]{color:var(--hem)}
 /* espaço */
 .space{position:relative;margin-top:16px;padding-bottom:32px;overflow:hidden;background-color:#1b1464;background-image:radial-gradient(circle at 22px 34px,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 118px 92px,#cfc4ff 0 1.6px,transparent 2.2px),radial-gradient(circle at 74px 168px,#7a62e6 0 2px,transparent 2.6px),radial-gradient(circle at 160px 20px,#7a62e6 0 1.4px,transparent 2px),radial-gradient(circle at 40px 120px,#ffcb2e 0 1.2px,transparent 1.8px);background-size:190px 210px,230px 190px,170px 250px,260px 230px,310px 340px}
 .space .unit,.space .uhead{position:relative;z-index:1}.space .path{padding-top:32px;gap:24px}
+.uhead h2 .utog{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}.utog::after{content:"";position:absolute;inset:0;border-radius:16px}.utog:focus-visible{outline:none}.utog:focus-visible::after{outline:3px solid #ffcb2e;outline-offset:2px}.ucont{display:flex;align-items:center;gap:8px;white-space:nowrap}.ucont svg{width:20px;height:20px;flex:none;transform:rotate(-90deg);transition:transform .2s}.fechada .ucont svg{transform:rotate(90deg)}.space .unit.fechada{padding-bottom:0}.hero+.page .hgrid>div>.tiles:first-child{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .stop{display:flex;flex-direction:column;align-items:center;gap:16px}.stop.cur{margin-top:74px}.stop.cur .nlabel{margin-top:2px}
 .node.cur{width:112px;height:108px}
 .rota{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
@@ -604,7 +605,7 @@ const T={yrl:['Ano', 'Year'],yall:['Todos', 'All'],starl:['Salvar questão', 'Sa
  path:['Trilha','Path'],review:['Revisão','Review'],prog:['Progresso','Progress'],prem:['Premium','Premium'],
  start:['Começar','Start'],again:['Refazer','Redo'],locked:['Bloqueada','Locked'],soon:['Em breve','Coming soon'],
  goal:['Meta do dia','Daily goal'],goalx:['XP de','XP of'],
- sample:['As imagens são desenhos esquemáticos, não lâminas reais.','Images are schematic drawings, not real slides.'],
+ sample:['As imagens são desenhos esquemáticos. As fotos de lâmina mostram o autor e a licença na legenda.','Images are schematic drawings. Slide photos show their author and licence in the caption.'],
  check:['Verificar','Check'],cont:['Continuar','Continue'],right:['Correto!','Correct!'],wrongh:['Resposta correta:','Correct answer:'],
  flip:['Virar o cartão','Flip card'],knew:['Acertei','I knew it'],missed:['Errei','I missed it'],
  tv:['Verdadeiro','True'],fv:['Falso','False'],
@@ -626,7 +627,7 @@ const T={yrl:['Ano', 'Year'],yall:['Todos', 'All'],starl:['Salvar questão', 'Sa
  pfh:['Já funciona','Already working'],
  pf:[['Trilha por etapas, com a unidade de mama','Staged path, including the breast unit'],['Banco de questões e simulados cronometrados','Question bank and timed mock exams (in Portuguese)'],['Revisão espaçada','Spaced review'],['Guia de macroscopia com checklist','Grossing guide with checklist (in Portuguese)']],
  pnh:['Ainda não existe','Not available yet'],
- pn:[['Uso sem internet','Offline use'],['Login e progresso em mais de um aparelho','Login and progress on more than one device'],['Unidades de linfonodo e tireoide','Lymph node and thyroid units'],['Revisão do conteúdo por patologista','Content review by a pathologist']],
+ pn:[['Login e progresso em mais de um aparelho','Login and progress on more than one device'],['Unidades de linfonodo e tireoide','Lymph node and thyroid units'],['Revisão do conteúdo por patologista','Content review by a pathologist']],
  buy:['Liberar mama (simulação)','Unlock breast (simulation)'],
  bought:['Desbloqueado. Protótipo: nenhuma cobrança foi feita.','Unlocked. Prototype: no charge was made.'],
  mock:['Tela de protótipo: o botão só libera a unidade neste aparelho.','Prototype screen: the button only unlocks the unit on this device.'],
@@ -1057,9 +1058,9 @@ const shown=u=>!u.pl||u.pl.includes(pk());
 /* etapas da trilha: a ordem muda com o nível; cada lição continua na sua unidade (acertos, acesso e progresso) */
 const OWN={};U.forEach(u=>u.L.forEach(l=>OWN[l.id]={u,l}));
 function stages(){
- const used={},ok=id=>OWN[id]&&shown(OWN[id].u)&&shown(OWN[id].l),T0=window.TRILHA||{};
+ const used={},ok=id=>OWN[id]&&!OWN[id].u.soon&&shown(OWN[id].u)&&shown(OWN[id].l),T0=window.TRILHA||{};
  const out=(T0[S.prof]||T0.grad||[]).map(e=>{const L=e.ids.filter(ok).map(id=>(used[id]=1,OWN[id].l));return {t:e.t,d:e.d,color:e.color,soon:L.length&&L.every(l=>OWN[l.id].u.soon)?1:0,L}}).filter(e=>e.L.length);
- U.forEach(u=>{if(!shown(u))return;const L=u.L.filter(l=>shown(l)&&!used[l.id]);if(L.length)out.push({t:u.t,d:u.d,color:u.color,soon:u.soon,L})});
+ U.forEach(u=>{if(u.soon||!shown(u))return;const L=u.L.filter(l=>shown(l)&&!used[l.id]);if(L.length)out.push({t:u.t,d:u.d,color:u.color,soon:u.soon,L})});
  return out}
 /* micro, macro ou laboratório: o tipo é da lição (micro quando não está na lista) e a etapa mostra o conjunto */
 const TIPO={};[['lab','lb1 lb2 lb3 lb4 t0 t1 t2 t3 t4'],['macro','x1 x2 x3 x4 x5'],['ambos','o1 fz1 fz2 fz3 fz4 nc1 nc2']].forEach(([k,v])=>v.split(' ').forEach(i=>TIPO[i]=k));
@@ -1164,24 +1165,27 @@ function ring(v,max){const p=Math.min(1,v/max),c=2*Math.PI*24;return `<svg viewB
 /* ---------- telas ---------- */
 const app=document.getElementById('app');
 let view='hoje',les=null;
+const LOTE=10;/* questões por sessão de revisão */
 function shell(inner,tab){
  const due=dueIds().length,st=streakNow();
  app.innerHTML=`<header><span class="brand">${PATO.face('mini',34)}${L('brand')}</span>
- <span class="chip" title="${L('streak')}">${st?I.flame:I.flameGrey}${st}</span>
- <span class="chip" title="XP">${I.bolt}${odoHTML(S.xp)}</span>
- <button class="lang" id="lang" aria-label="Idioma / Language">${S.lang==='en'?'EN':'PT'}</button></header>
+ ${st?`<span class="chip" title="${L('streak')}">${I.flame}${st}</span>`:''}${!S.prof||view==='prof'?`<button class="lang" id="lang" aria-label="Idioma / Language">${S.lang==='en'?'EN':'PT'}</button>`:''}</header>
  <main>${inner}</main>
- ${S.prof?`<nav>${[['hoje','home',Lx('Hoje','Today')],['path','path',L('path')],['lib','book',Lx('Biblioteca','Library')],['mynotes','note',Lx('Notas','Notes')],['stats','user',Lx('Perfil','Profile')]].map(([v,ic,lb])=>`<button data-nav="${v}" ${tab===v?'aria-current="page"':''}>${I[ic]}${lb}${v==='hoje'&&due?`<span class="badge">${due}</span>`:''}</button>`).join('')}</nav>`:''}`;
+ ${S.prof?`<nav>${[['hoje','home',Lx('Hoje','Today')],['path','path',L('path')],['lib','book',Lx('Biblioteca','Library')],['mynotes','note',Lx('Notas','Notes')],['stats','user',Lx('Perfil','Profile')]].map(([v,ic,lb])=>`<button data-nav="${v}" ${tab===v?'aria-current="page"':''}>${I[ic]}${lb}${v==='hoje'&&due?`<span class="badge">${due>LOTE?LOTE+'+':due}</span>`:''}</button>`).join('')}</nav>`:''}`;
 }
-function unitOpen(u){return !u.soon&&(u.free||S.premium)}
+/* sem trancas desde 31/12/2026: não há o que vender ainda */
+function unitOpen(u){return !u.soon}
 const lesOpen=l=>unitOpen(OWN[l.id].u);
 /* lição atual (onde a nave fica) e viagem pendente */
 let trip=null,lastView='';
-function curId(ST=stages()){for(const e of ST)for(const l of e.L)if(unitOpen(OWN[l.id].u)&&!S.done[l.id]&&!(l.norm&&pk()==='pat'))return l.id;return null}
+/* S.ini: lição da etapa por onde a pessoa quis começar; a ordem do programa não muda, só o ponto de partida */
+const iniIdx=ST=>Math.max(0,S.ini?ST.findIndex(e=>e.L.some(l=>l.id===S.ini)):0);
+function curId(ST=stages()){const k=iniIdx(ST);for(const e of ST.slice(k).concat(ST.slice(0,k)))for(const l of e.L)if(unitOpen(OWN[l.id].u)&&!S.done[l.id]&&!(l.norm&&pk()==='pat'))return l.id;return null}
 const lastDone=(ST=stages())=>{let d=null;ST.forEach(e=>e.L.forEach(l=>{if(S.done[l.id])d=l.id}));return d};
 function drawRoute(from){
  const sp=app.querySelector('.space');if(!sp)return;const cur=curId();
  PATO.route(sp,cur||lastDone(),from,id=>!!S.done[id],()=>{const m=document.getElementById('chega');if(m&&cur)m.textContent=`${L('nexts')}: ${tx(OWN[cur].l.t)}`});
+ const at=cur||lastDone(),nv=sp.querySelector('.nave');if(nv&&!sp.querySelector(`.node[data-les="${at}"]`))nv.hidden=true;
 }
 /* tecido da lição dentro do planeta, como um campo de microscópio; lição sem desenho fica com o ícone.
    [desenho, x e y do canto, lado do recorte] */
@@ -1204,15 +1208,17 @@ const LICO={
  nc2:c=>`<path d="M40 66 C20 53 13 43 14 32 C15 22 27 18 35 25 L40 30 L45 25 C53 18 65 22 66 32 C67 43 60 53 40 66Z" fill="#fff"/><path d="M36 22 Q36 11 47 11 M44 22 Q46 17 53 17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M42 33 Q34 42 42 54" stroke="${c}" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".6"/>`};
 const campoC={};function campo(id){const c=CAMPO[id];if(!c||!draw[c[0]])return '';if(!campoC[id]){const [k,x,y,w]=c,m=w/2;campoC[id]='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${w}" width="216" height="216"><clipPath id="c"><circle cx="${x+m}" cy="${y+m}" r="${m}"/></clipPath><g clip-path="url(#c)">${draw[k](rng(7*97+k.length))}</g></svg>`)}
  return `<image href="${campoC[id]}" x="4" y="3" width="72" height="72"/>`}
+/* só a etapa atual começa aberta; o toque no título abre ou fecha as outras */
+const abertas=new Map();
+const etAberta=(e,at)=>{const k=e.L[0].id;return abertas.has(k)?abertas.get(k):e.L.some(l=>l.id===at||(trip&&l.id===trip.from))};
 function renderPath(){
  const ST=stages(),cur=curId(ST),stop=cur||lastDone(ST);let nst=0,np=0;
- const g=todayXp();
- let h=`<div class="goal">${ring(g,S.goal)}<div><b>${L('goal')}</b><small>${g} ${L('goalx')} ${S.goal}</small></div></div><div class="lvl"><span>${L('lvlis')} <b>${esc(lvs())}</b></span><button class="back" id="chprof">${L('chg')}</button></div>`;
+ let h=`<div class="lvl"><span>${L('lvlis')} <b>${esc(lvs())}</b></span><button class="back" id="chprof">${L('chg')}</button></div>`;
  h+='<div class="space">';
- ST.forEach((u,ui)=>{const lk=!u.soon&&u.L.every(l=>!unitOpen(OWN[l.id].u)),dn=u.L.filter(l=>S.done[l.id]).length;
-  h+=`<section class="unit"><div class="uhead" style="background:${u.soon?'#7a7189':u.color}"><div><span class="tipo">${tx(TIPOS[tipoE(u)])}</span><h2>${u.soon?'':++nst+'. '}${tx(u.t)}</h2><p>${tx(u.d)}</p></div>${u.soon?`<b>${L('soon')}</b>`:(lk?I.lock.replace('#9a91aa','#fff').replace('<svg ','<svg width="28" height="28" '):`<b>${dn}/${u.L.length}</b>`)}</div><div class="path">`;
+ ST.forEach((u,ui)=>{const lk=!u.soon&&u.L.every(l=>!unitOpen(OWN[l.id].u)),dn=u.L.filter(l=>S.done[l.id]).length,ab=etAberta(u,stop);
+  h+=`<section class="unit${ab?'':' fechada'}"><div class="uhead" style="background:${u.soon?'#7a7189':u.color}"><div><span class="tipo">${tx(TIPOS[tipoE(u)])}</span><h2><button class="utog" data-utog="${u.L[0].id}" aria-expanded="${ab}">${++nst}. ${tx(u.t)}</button></h2><p>${tx(u.d)}</p></div>${u.soon?`<b>${L('soon')}</b>`:(lk?I.lock.replace('#9a91aa','#fff').replace('<svg ','<svg width="28" height="28" '):`<b class="ucont">${dn}/${u.L.length}${I.chev}</b>`)}</div>${ab?'<div class="path">':''}`;
   const mix=new Set(u.L.map(tipoL)).size>1;
-  u.L.forEach((l,i)=>{
+  if(ab)u.L.forEach((l,i)=>{
    const off=[0,-56,0,56][(i+ui)%4];
    const ow=OWN[l.id].u,open=unitOpen(ow),done=S.done[l.id],isCur=l.id===cur;
    const cls=!open?'lock':(isCur?'cur':'');
@@ -1221,7 +1227,7 @@ function renderPath(){
    <button class="node ${cls}" data-les="${l.id}" aria-label="${esc(tx(l.t))}">${isCur?`<span class="bubble">${L('start')}</span>`:''}${PATO.planet((st!=='lock'&&campo(l.id))||(LICO[l.id]||(c=>organIcon(ow.cell,c)))(st==='lock'?'#3a3178':u.color),u.color,shade(u.color),st,np++)}</button>
    <span class="nlabel">${esc(tx(l.t))}${l.norm?`<small>${esc(tx(PROF[S.prof].n))}</small>`:''}${mix?`<small class="tl">${tx(TIPOS[tipoL(l)])}</small>`:''}</span></div>`;
   });
-  h+=`</div></section>`;
+  h+=`${ab?'</div>':''}</section>`;
  });
  h+=`${cur?'':`<div class="fim">${PATO.face('acertou',120)}<b>${L('alld')}</b></div>`}<div class="nave" hidden>${PATO.nave()}</div></div><p id="chega" class="vh" role="status"></p>`;
  h+=`<p class="note" style="padding-top:16px">${L('aviso')}</p><p class="note">${L('sample')}</p>`;
@@ -1494,7 +1500,7 @@ const diasSem=()=>weekDays().filter(d=>(S.week[d]||0)>0).length;
 const festaHTML=()=>festa.map(t=>`<p class="festa">${CK}<span>${esc(t)}</span></p>`).join('');
 function confete(){if(!festa.length||reduceMo())return;const c=['#ffcb2e','#ff7a1a','#7a62e6','#4b2bd6','#0f9d84'],w=document.createElement('div');w.className='confete';w.setAttribute('aria-hidden','true');w.innerHTML=[...Array(36)].map((_,i)=>`<i style="left:${Math.random()*100}%;background:${c[i%5]};--dx:${Math.round(Math.random()*120-60)}px;--g:${Math.round(Math.random()*900-450)}deg;animation-delay:${Math.random()*.5}s"></i>`).join('');document.body.appendChild(w);setTimeout(()=>w.remove(),2700)}
 const vibra=ok=>{if(S.vib!==0)try{navigator.vibrate&&navigator.vibrate(ok?15:[30,50,30])}catch(e){}};
-function bumpDay(xp){const g0=todayXp(),d0=diasSem();festa=[];const up=bumpDay0(xp);if(g0<S.goal&&todayXp()>=S.goal)festa.push(Lx('Meta do dia cumprida','Daily goal met'));if(d0<wgoal()&&diasSem()>=wgoal())festa.push(Lx('Meta da semana cumprida','Weekly goal met'));return up}
+function bumpDay(xp){const d0=diasSem();festa=[];const up=bumpDay0(xp);if(d0<wgoal()&&diasSem()>=wgoal())festa.push(Lx('Meta da semana cumprida','Weekly goal met'));return up}
 function bumpDay0(xp){S.xp+=xp;S.week[day(0)]=(S.week[day(0)]||0)+xp;if(S.last!==day(0)){S.streak=alive()?S.streak+1:1;S.last=day(0);return true}return false}
 
 /* ---------- banco de questões e simulados ---------- */
@@ -1514,28 +1520,29 @@ function dailyItems(){
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
  return noTwins(pool).slice(0,5).map(q=>ITEMS[q.id]);
 }
-let areasOpen=false;
-app.addEventListener('toggle',e=>{if(e.target.id==='areasd')areasOpen=e.target.open},true);
+let areasOpen=false,maisOpen=false;
+app.addEventListener('toggle',e=>{if(e.target.id==='areasd')areasOpen=e.target.open;if(e.target.id==='maisf')maisOpen=e.target.open},true);
 function renderBank(){
  const b=S.bank,pool=bankPool(),lvq=QB.filter(q=>q.lv===b.lv&&inYr(q)),lvall=QB.filter(q=>q.lv===b.lv),seen=lvq.filter(q=>S.srs[q.id]).length,areas=areasOf(b.lv);
  const nmiss=lvq.filter(q=>S.miss[q.id]).length,nstar=lvq.filter(q=>S.star[q.id]).length;
  const seg=(key,vals)=>`<div class="seg" role="group">${vals.map(([v,lb])=>`<button data-bset="${key}" data-v="${v}" aria-pressed="${String(b[key])===String(v)}">${lb}</button>`).join('')}</div>`;
  const amiss=lvall.filter(q=>S.miss[q.id]).length,astar=lvall.filter(q=>S.star[q.id]).length;
- const dd=S.daily&&S.daily.date===day(0)&&S.daily.lv===b.lv?S.daily:null;
+ const fora=(b.dif.length<3?1:0)+(b.filter!=='all'?1:0)+(b.lv!==(S.prof==='grad'?'grad':'res')||(b.lv==='res'&&b.yr!==yrFor(S.prof))?1:0);
  let h=`<div class="page"><h1>${L('bankh')}</h1><p class="lead">${L('banklead')}</p>
  ${S.lang==='en'?`<p class="warnx" style="color:var(--hem)">${L('bankpt')}</p>`:''}
- ${exCard()}<div class="daily"><div><b>${L('dailyh')}</b><span>${dd?`${L('dailydone')} ${dd.right}/${dd.n}`:L('dailyl')}</span></div><button class="btn" id="daily" ${dd?'disabled':''}>${dd?'✓':L('dailygo')}</button></div>
- <span class="fl">${L('aud')}</span>${seg('lv',[['res',tx(LVN.res)],['grad',tx(LVN.grad)]])}
- ${b.lv==='res'?`<span class="fl">${L('yrl')}</span>${seg('yr',[['r1','R1'],['r2','R2'],['r3','R3'],['pat',tx(PROF.pat.t)],['sub',tx(PROF.sub.t)],['all',L('yall')]]).replace('class="seg"','class="seg seg3"')}`:''}
- <p class="hint">${seen} / ${lvq.length} ${L('answered')}</p>
+ ${exCard()} <p class="hint">${seen} / ${lvq.length} ${L('answered')}</p>
  <details class="fgrp areas" id="areasd" ${areasOpen?'open':''}><summary>${L('area')}<small>${b.areas.length?(b.areas.length===1?esc(b.areas[0]):b.areas.length+' '+Lx('escolhidas','picked')):L('allareas')}</small></summary><p class="hint" style="margin:0 0 12px">${Lx('Escolha uma ou mais.','Pick one or more.')}</p><div class="tags"><button class="tg" data-area="*" aria-pressed="${!b.areas.length}">${L('allareas')}</button>${areas.map(a=>`<button class="tg" data-area="${esc(a)}" aria-pressed="${b.areas.includes(a)}">${esc(a)} <small>${lvq.filter(q=>q.a===a).length}</small></button>`).join('')}</div></details>
- <span class="fl">${L('difl')}</span><div class="seg" role="group">${[1,2,3].map(d=>`<button data-dif="${d}" aria-pressed="${b.dif.includes(d)}">${tx(DIFN[d])}</button>`).join('')}</div>
- <label class="fl" for="bfil">${L('which')}</label>
- <select class="sel" id="bfil">${[['all',L('fall')],['new',L('fnew')],['miss',`${L('fmiss')} (${nmiss})`],['star',`${L('fstar')} (${nstar})`],['img',S.lang==='en'?'With image':'Com imagem']].map(([v,lb])=>`<option value="${v}" ${b.filter===v?'selected':''}>${lb}</option>`).join('')}</select>
  <span class="fl">${L('howmany')}</span>${seg('n',[[5,'5'],[10,'10'],[20,'20'],[30,'30'],[50,'50'],[0,Lx('1 por área','1 per area')]]).replace('class="seg"','class="seg seg3"')}${b.n===0?`<p class="hint">${Lx('Uma questão de cada área escolhida: bom para ver onde você está.','One question from each chosen area: good for seeing where you stand.')}</p>`:''}
  <span class="fl">${L('mode')}</span>${seg('mode',[['train',L('train')],['exam',L('exam')]])}
  <p class="hint">${b.mode==='exam'?L('examh'):L('trainh')}</p>
  ${b.mode==='exam'?`<span class="fl">${L('timel')}</span>${seg('timed',[[0,L('notime')],[1,L('withtime')]])}`:''}
+ <details class="fgrp areas" id="maisf" ${maisOpen?'open':''}><summary>${Lx('Mais filtros','More filters')}<small>${fora?fora+' '+Lx('em uso','in use'):Lx('nível, dificuldade e erradas','level, difficulty and missed')}</small></summary>
+ <span class="fl">${L('difl')}</span><div class="seg" role="group">${[1,2,3].map(d=>`<button data-dif="${d}" aria-pressed="${b.dif.includes(d)}">${tx(DIFN[d])}</button>`).join('')}</div>
+ <label class="fl" for="bfil">${L('which')}</label>
+ <select class="sel" id="bfil">${[['all',L('fall')],['new',L('fnew')],['miss',`${L('fmiss')} (${nmiss})`],['star',`${L('fstar')} (${nstar})`],['img',S.lang==='en'?'With image':'Com imagem']].map(([v,lb])=>`<option value="${v}" ${b.filter===v?'selected':''}>${lb}</option>`).join('')}</select>
+ <span class="fl">${L('aud')}</span>${seg('lv',[['res',tx(LVN.res)],['grad',tx(LVN.grad)]])}
+ ${b.lv==='res'?`<span class="fl">${L('yrl')}</span>${seg('yr',[['r1','R1'],['r2','R2'],['r3','R3'],['pat',tx(PROF.pat.t)],['sub',tx(PROF.sub.t)],['all',L('yall')]]).replace('class="seg"','class="seg seg3"')}`:''}
+ </details>
   ${pool.length?'':`<p class="why0" style="margin-top:12px">${Lx('Nenhuma questão com esses filtros. Marque mais áreas, mude a dificuldade ou escolha “Todas” em Quais questões.','No questions match these filters. Pick more areas, change the difficulty or choose “All” under Which questions.')}</p>`}<div class="nfoot"><p class="hint"><b>${pool.length}</b> ${L('avail')}${pool.length&&pool.length<b.n?` · ${L('fewer')} ${pool.length}`:''}</p><button class="btn" id="bstart" ${pool.length?'':'disabled'}>${b.mode==='exam'?L('startexam'):L('start')}</button></div>
  <div class="row2" style="margin-top:12px"><button class="btn ghost" data-nb="miss">${L('nbmiss')} (${amiss})</button><button class="btn ghost" data-nb="star">${L('nbstar')} (${astar})</button></div>
  ${window.ATYR&&S.rev?window.ATYR.openBtn():''}
@@ -1604,11 +1611,10 @@ function trainArea(key){const [lv,a]=key.split('|');const qa=QB.filter(q=>q.lv==
 
 /* ---------- revisão, progresso, premium ---------- */
 function renderReview(){
- const due=dueIds();const box=[0,0,0,0,0];Object.values(S.srs).forEach(v=>box[v.box||0]++);const mx=Math.max(1,...box);
+ const due=dueIds();
  let h=`<div class="page"><h1>${L('revh')}</h1><p class="lead">${L('revlead')}</p>
- <div class="big">${I.cards}<div><b>${due.length}</b><span>${L('due')}</span></div></div>
+ <div class="big">${I.cards}<div><b>${due.length}</b><span>${L('due')}${due.length>LOTE?Lx(`, em sessões de ${LOTE}`,`, in sessions of ${LOTE}`):''}</span></div></div>
  ${due.length?`<button class="btn" id="rev">${L('revgo')}</button>`:`<div class="empty">${PATO.face('sono',120)}<p>${L('revnone')}</p></div>`}
- <h2 class="s">${L('boxes')}</h2><div class="rows">${[1,2,3,4].map(b=>`<div class="r u"><span>${[Lx('Até 1 dia','Up to 1 day'),Lx('2 a 4 dias','2 to 4 days'),Lx('5 a 11 dias','5 to 11 days'),Lx('12 ou mais','12 or more')][b-1]}</span><div class="t"><i style="width:${box[b]/mx*100}%"></i></div><em>${box[b]}</em></div>`).join('')}</div>
  <p class="note">${L('sample')}</p></div>`;
  shell(h,'review');
 }
@@ -1617,12 +1623,12 @@ function renderStats(){
  const days=[...Array(7)].map((_,i)=>day(i-6)),mx=Math.max(S.goal,...days.map(d=>S.week[d]||0));
  const wd=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString(S.lang==='en'?'en-US':'pt-BR',{weekday:'short'}).replace('.','')};
  let h=`<div class="page"><h1>${Lx('Perfil','Profile')}</h1>
- <div class="tiles" style="margin-bottom:16px"><button class="tile" data-nav="review"><span class="tic">${I.cards}</span>${L('review')}</button><button class="tile" data-nav="premium"><span class="tic">${I.key}</span>${L('prem')}</button></div>
+ <div class="tiles" style="margin-bottom:16px"><button class="tile" data-nav="review"><span class="tic">${I.cards}</span>${L('review')}</button><button class="tile" data-nav="bank"><span class="tic">${I.quiz}</span>${Lx('Questões','Questions')}</button></div>
   <div class="row2"><div class="big">${I.flame}<div><b>${streakNow()}</b><span>${L('streak')}</span></div></div><div class="big">${I.bolt}<div><b>${S.xp}</b><span>XP</span></div></div></div>
  ${novo?`<div class="convite"><b>${Lx('Seu progresso aparece aqui','Your progress shows up here')}</b><p>${Lx('Faça a primeira lição para ver seu XP da semana e seus acertos por unidade.','Do your first lesson to see your weekly XP and accuracy by unit.')}</p>${c1?`<button class="btn" data-les="${c1}">${Lx('Fazer a primeira lição','Do the first lesson')}</button>`:''}</div>`:`<h2 class="s">${L('week')}</h2><div class="rows">${days.map(d=>`<div class="r"><span>${wd(d)}</span><div class="t"><i style="width:${(S.week[d]||0)/mx*100}%"></i></div><em>${S.week[d]||0}</em></div>`).join('')}</div>
- <h2 class="s">${L('byunit')}</h2><div class="rows">${U.filter(u=>!u.soon&&shown(u)).map(u=>{const a=S.acc[u.id]||[0,0],p=a[1]?Math.round(a[0]/a[1]*100):0;return `<div class="r u"><span style="grid-column:span 1">${esc(u.sh?tx(u.sh):tx(u.t))}</span><div class="t"><i style="width:${p}%"></i></div><em>${a[1]?p+'%':'–'}</em></div>`}).join('')}${(()=>{const a=S.acc.bank||[0,0],p=a[1]?Math.round(a[0]/a[1]*100):0;return `<div class="r u"><span>${L('bankrow')}</span><div class="t"><i style="width:${p}%"></i></div><em>${a[1]?p+'%':'–'}</em></div>`})()}</div>`}
+ <h2 class="s">${L('byunit')}</h2><div class="rows">${U.filter(u=>!u.soon&&shown(u)&&(S.acc[u.id]||[0,0])[1]).map(u=>{const a=S.acc[u.id]||[0,0],p=a[1]?Math.round(a[0]/a[1]*100):0;return `<div class="r u"><span style="grid-column:span 1">${esc(u.sh?tx(u.sh):tx(u.t))}</span><div class="t"><i style="width:${p}%"></i></div><em>${a[1]?p+'%':'–'}</em></div>`}).join('')}${(()=>{const a=S.acc.bank||[0,0];if(!a[1])return '';const p=a[1]?Math.round(a[0]/a[1]*100):0;return `<div class="r u"><span>${L('bankrow')}</span><div class="t"><i style="width:${p}%"></i></div><em>${a[1]?p+'%':'–'}</em></div>`})()}</div>`}
  ${novo?'':(()=>{const e=Object.entries(S.aacc).filter(([k,v])=>v[1]>0).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]);if(!e.length)return `<h2 class="s">${L('byarea')}</h2><p class="hint" style="margin-bottom:20px">${L('noarea')}</p>`;const weak=e.filter(([k,v])=>v[1]>=3).slice(0,3).map(([k])=>k.split('|')[1]);return `<h2 class="s">${L('byarea')}</h2>${weak.length?`<p class="hint">${L('weak')}: <b>${weak.map(esc).join(', ')}</b></p>`:''}<p class="hint">${L('taparea')}</p><div class="rows">${e.map(([k,[r,t]])=>{const p=Math.round(r/t*100),[lv,a]=k.split('|');return `<button class="r u ra ar" data-trainarea="${esc(k)}"><span>${esc(a)}${lv==='grad'?` <small>(${tx(LVN.grad)})</small>`:''}</span><div class="t"><i style="width:${p}%;background:${p<50?'var(--bad)':p<70?'var(--gold)':'var(--ok)'}"></i></div><em>${p}% <small>${r}/${t}</small></em></button>`}).join('')}</div>`})()}
- ${mapaAp()}${repList()}<h2 class="s">${Lx('Ajustes','Settings')}</h2><div class="setg"><div class="setr"><span class="setl">${L('lvlh')}</span><span class="setv"><b>${esc(lvs())}</b><button class="back" id="chprof">${L('chg')}</button></span></div><div class="setr setc"><span class="setl">${Lx('Meta da semana','Weekly goal')}</span><div class="seg" role="group" aria-label="${Lx('Meta da semana','Weekly goal')}">${[3,4,5,6,7].map(n=>`<button data-wgoal="${n}" aria-pressed="${wgoal()===n}">${n}</button>`).join('')}</div><span class="hint">${Lx('Dias de estudo por semana.','Study days per week.')}</span></div><div class="setr setc"><span class="setl">${Lx('Idioma','Language')}</span><div class="seg" role="group" aria-label="${Lx('Idioma','Language')}">${[['pt','Português'],['en','English']].map(([v,lb])=>`<button data-lng="${v}" aria-pressed="${(S.lang==='en'?'en':'pt')===v}">${lb}</button>`).join('')}</div></div><div class="setr setc"><span class="setl">${L('fonth')}</span><div class="seg" role="group" aria-label="${L('fonth')}">${[['std',L('fontstd')],['atk',L('fontatk')]].map(([v,lb])=>`<button data-font="${v}" aria-pressed="${(S.font||'std')===v}"${v==='atk'?' style="font-family:\'Atkinson Hyperlegible\',Rubik,sans-serif"':''}>${lb}</button>`).join('')}</div><span class="hint">${L('fonthint')}</span></div>${navigator.vibrate?`<div class="setr setc"><span class="setl">${Lx('Vibrar ao responder','Vibrate on answers')}</span><div class="seg" role="group" aria-label="${Lx('Vibrar ao responder','Vibrate on answers')}">${[[1,Lx('Sim','Yes')],[0,Lx('Não','No')]].map(([v,lb])=>`<button data-vib="${v}" aria-pressed="${(S.vib===0?0:1)===v}">${lb}</button>`).join('')}</div></div>`:''}</div><h2 class="s">${Lx('Dados','Data')}</h2><div class="setg"><div class="setr setc"><button class="btn ghost" id="bkcopy">${Lx('Copiar cópia de segurança','Copy backup')}</button><span class="hint">${Lx('Copia notas e progresso como texto. Guarde num lugar seu, como um e-mail para você. O Premium não vai junto.','Copies notes and progress as text. Keep it somewhere of yours, like an email to yourself. Premium is not included.')}</span></div><div class="setr setc"><label class="setl" for="bktx">${Lx('Restaurar cópia','Restore backup')}</label><textarea id="bktx" class="reptx" rows="3" placeholder="${Lx('Cole aqui o texto da cópia','Paste the backup text here')}"></textarea><button class="btn ghost" id="bkgo">${Lx('Restaurar','Restore')}</button><span class="hint">${Lx('Troca o que está neste aparelho pelo que está na cópia.','Replaces what is on this device with the backup.')}</span></div><div class="setr setc"><button class="btn danger" id="reset" style="margin:0">${L('reset')}</button><span class="hint">${Lx('Apaga o progresso e começa do zero. Suas notas e o Premium ficam.','Erases progress and starts from zero. Your notes and Premium stay.')}</span></div></div><p class="note" style="margin-top:12px">${L('sample')}</p></div>`;
+ ${mapaAp()}${repList()}<h2 class="s">${Lx('Ajustes','Settings')}</h2><div class="setg"><div class="setr"><span class="setl">${L('lvlh')}</span><span class="setv"><b>${esc(lvs())}</b><button class="back" id="chprof">${L('chg')}</button></span></div><div class="setr setc"><span class="setl">${Lx('Começar por','Start with')}</span>${iniSel()}<span class="hint">${Lx('A trilha segue desta etapa em diante e depois volta às anteriores.','The path goes on from this stage, then returns to the earlier ones.')}</span></div><div class="setr setc"><span class="setl">${Lx('Meta da semana','Weekly goal')}</span><div class="seg" role="group" aria-label="${Lx('Meta da semana','Weekly goal')}">${[3,4,5,6,7].map(n=>`<button data-wgoal="${n}" aria-pressed="${wgoal()===n}">${n}</button>`).join('')}</div><span class="hint">${Lx('Dias de estudo por semana.','Study days per week.')}</span></div><div class="setr setc"><span class="setl">${Lx('Idioma','Language')}</span><div class="seg" role="group" aria-label="${Lx('Idioma','Language')}">${[['pt','Português'],['en','English']].map(([v,lb])=>`<button data-lng="${v}" aria-pressed="${(S.lang==='en'?'en':'pt')===v}">${lb}</button>`).join('')}</div></div><div class="setr setc"><span class="setl">${L('fonth')}</span><div class="seg" role="group" aria-label="${L('fonth')}">${[['std',L('fontstd')],['atk',L('fontatk')]].map(([v,lb])=>`<button data-font="${v}" aria-pressed="${(S.font||'std')===v}"${v==='atk'?' style="font-family:\'Atkinson Hyperlegible\',Rubik,sans-serif"':''}>${lb}</button>`).join('')}</div><span class="hint">${L('fonthint')}</span></div>${navigator.vibrate?`<div class="setr setc"><span class="setl">${Lx('Vibrar ao responder','Vibrate on answers')}</span><div class="seg" role="group" aria-label="${Lx('Vibrar ao responder','Vibrate on answers')}">${[[1,Lx('Sim','Yes')],[0,Lx('Não','No')]].map(([v,lb])=>`<button data-vib="${v}" aria-pressed="${(S.vib===0?0:1)===v}">${lb}</button>`).join('')}</div></div>`:''}</div><h2 class="s">${Lx('Dados','Data')}</h2><div class="setg"><div class="setr setc"><button class="btn ghost" id="bkcopy">${Lx('Copiar cópia de segurança','Copy backup')}</button><span class="hint">${Lx('Copia notas e progresso como texto. Guarde num lugar seu, como um e-mail para você.','Copies notes and progress as text. Keep it somewhere of yours, like an email to yourself.')}</span></div><div class="setr setc"><label class="setl" for="bktx">${Lx('Restaurar cópia','Restore backup')}</label><textarea id="bktx" class="reptx" rows="3" placeholder="${Lx('Cole aqui o texto da cópia','Paste the backup text here')}"></textarea><button class="btn ghost" id="bkgo">${Lx('Restaurar','Restore')}</button><span class="hint">${Lx('Troca o que está neste aparelho pelo que está na cópia.','Replaces what is on this device with the backup.')}</span></div><div class="setr setc"><button class="btn danger" id="reset" style="margin:0">${L('reset')}</button><span class="hint">${Lx('Apaga o progresso e começa do zero. Suas notas ficam.','Erases progress and starts from zero. Your notes stay.')}</span></div></div><p class="note" style="margin-top:12px">${L('sample')}</p></div>`;
  shell(h,'stats');
 }
 function renderPremium(msg){
@@ -1906,29 +1912,30 @@ function makeCards(){const n=S.notes[curN];S.ucards=S.ucards||{};let k=0;
  cardLines(n.b).forEach(([f,b])=>{let id=Object.keys(S.ucards).find(i=>S.ucards[i].n===curN&&S.ucards[i].f===f);if(!id){id='uc'+Date.now().toString(36)+(k++);S.srs[id]={box:0,due:day(0)}}S.ucards[id]={f,b,n:curN};ITEMS[id]={id,k:'flash',f,b,user:1}});
  save();return cardLines(n.b).length}
 
+/* escolha da etapa de partida: no Hoje para quem está começando e no Perfil sempre */
+function iniSel(){const ST=stages(),k=iniIdx(ST);return `<select class="sel" id="inisel" aria-label="${Lx('Começar por','Start with')}">${ST.map((e,i)=>`<option value="${e.L[0].id}" ${i===k?'selected':''}>${i+1}. ${esc(tx(e.t))}</option>`).join('')}</select>`}
+app.addEventListener('change',e=>{if(e.target.id!=='inisel')return;S.ini=e.target.value;abertas.clear();save();const y=scrollY;render();scrollTo(0,y)});
 /* tela Hoje */
 function renderHoje(){
  const due=dueIds().length,ST=stages(),cur=curId(ST),wk=weekDays(),studied=wk.filter(d=>(S.week[d]||0)>0).length,today=day(0);
  const curE=cur&&ST.find(e=>e.L.some(l=>l.id===cur)),eIdx=curE?ST.filter(e=>!e.soon).indexOf(curE)+1:0,eDone=curE?curE.L.filter(l=>S.done[l.id]).length:0;
  const wdn=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString(S.lang==='en'?'en-US':'pt-BR',{weekday:'narrow'})};
- const canFrz=S.last!==today&&!frz(today)&&freezesUsed()<2;
+ const canFrz=streakNow()>0&&S.last!==today&&!frz(today)&&freezesUsed()<2,novo=!S.xp&&!Object.keys(S.srs).length,agora=Math.min(due,LOTE);
  let h=`<div class="page hoje"><div class="hhd"><div><span class="hint" style="margin:0">${Lx('Nível','Level')}: <b>${esc(lvs())}</b> · <button class="lnk" id="chprof">${L('chg')}</button></span><h1>${Lx('Hoje','Today')}</h1></div>${PATO.face('neutro',52)}</div>
- ${exCard()}<div class="hrev"><span>${Lx('Revisão espaçada','Spaced review')}</span><div class="hnum">${odoHTML(due)}<small>${due?Lx(`cartões para hoje · cerca de ${Math.max(1,Math.ceil(due/3))} min`,`cards due today · about ${Math.max(1,Math.ceil(due/3))} min`):Lx('nada pendente agora','nothing due right now')}</small></div>
- ${due?`<button class="btn gold" id="rev">${Lx('Começar revisão','Start review')}</button>`:`<button class="btn gold" data-nav="bank">${Lx('Treinar','Practise')}</button>`}<button class="lnk lnkw" data-nav="review">${Lx('Detalhes','Details')}</button></div>${refCard()}
- <div class="hcard"><div class="hrow"><b>${Lx('Meta da semana','Weekly goal')}</b><span class="hint" style="margin:0">${studied>=wgoal()?Lx('Meta cumprida','Goal met')+' · '+studied+' '+Lx('dias','days'):studied+' '+Lx('de','of')+' '+wgoal()+' '+Lx('dias','days')}</span></div>
- <div class="wdays">${wk.map(d=>`<span class="${(S.week[d]||0)>0?'ok':frz(d)?'fz':''} ${d===today?'td':''}" title="${sayDate(d+'T12:00')}">${frz(d)&&!(S.week[d]>0)?I.snow:wdn(d)}</span>`).join('')}</div>
- <p class="hint" style="margin:8px 0 0">${S.last===today?Lx('Você já estudou hoje.','You already studied today.'):frz(today)?Lx('Hoje está congelado: a sequência não se perde.','Today is frozen: your streak is safe.'):Lx('Plantão hoje? Congele o dia e a sequência não se perde','On call today? Freeze the day and keep your streak')+` (${2-freezesUsed()} ${Lx('restantes na semana','left this week')}).`}</p>
- ${canFrz?`<button class="btn ghost sm" id="frz" style="margin-top:12px">${Lx('Congelar hoje','Freeze today')}</button>`:''}</div>
- ${cur?`<button class="hcard hcont" data-les="${cur}"><span class="hico">${I.path}</span><span class="ftx"><small>${Lx('Continuar trilha','Continue path')} · ${Lx('etapa','stage')} ${eIdx}</small><b>${esc(tx(OWN[cur].l.t))}</b><span class="pbar"><i style="width:${Math.round(eDone/curE.L.length*100)}%;background:${curE.color}"></i></span></span></button>`:''}
+ ${exCard()}${novo?`<div class="hcard"><b>${Lx('Começar por','Start with')}</b><p class="hint" style="margin:4px 0 12px">${stages().some(e=>e.L.some(l=>l.id==='e1'))?Lx('Quer ver lâmina logo? Escolha Biópsias simples.','Want slides right away? Pick simple biopsies.'):Lx('Dá para mudar depois no Perfil.','You can change it later in Profile.')}</p>${iniSel()}</div>`:`<div class="hrev"><span>${Lx('Revisão espaçada','Spaced review')}</span><div class="hnum">${odoHTML(agora)}<small>${due?Lx(`${agora===1?'questão':'questões'} agora · cerca de ${Math.max(1,Math.ceil(agora/3))} min`,`${agora===1?'question':'questions'} now · about ${Math.max(1,Math.ceil(agora/3))} min`)+(due>agora?`<br>${Lx('Depois ficam','Then')} ${due-agora}${Lx('',' left')}`:''):Lx('nada pendente agora','nothing due right now')}</small></div>
+ ${due?`<button class="btn gold" id="rev">${Lx('Começar revisão','Start review')}</button>`:`<button class="btn gold" data-nav="bank">${Lx('Treinar','Practise')}</button>`}<button class="lnk lnkw" data-nav="review">${Lx('Detalhes','Details')}</button></div>`}
  <div class="tiles">
-  <button class="tile" data-nav="lib"><span class="tic" style="background:var(--line)">${I.book}</span>${Lx('Biblioteca','Library')}</button>
-  <button class="tile" data-libmac="1"><span class="tic" style="background:light-dark(#ffe6d1,#3b2616)">${I.knife}</span>${Lx('Macroscopia','Grossing')}</button>
-  <button class="tile" data-nav="mynotes"><span class="tic" style="background:light-dark(#fff0b8,#3a3212)">${I.note}</span>${Lx('Minhas notas','My notes')}</button>
   <button class="tile" data-nav="bank"><span class="tic" style="background:light-dark(#dff3ea,#12312b)">${I.quiz}</span>${Lx('Questões','Questions')}</button>
- </div>
+  <button class="tile" data-libmac="1"><span class="tic" style="background:light-dark(#ffe6d1,#3b2616)">${I.knife}</span>${Lx('Macroscopia','Grossing')}</button>
+ </div>${refCard()}
+ ${novo?'':`<div class="hcard"><div class="hrow"><b>${Lx('Meta da semana','Weekly goal')}</b><span class="hint" style="margin:0">${studied>=wgoal()?Lx('Meta cumprida','Goal met')+' · '+studied+' '+Lx('dias','days'):studied+' '+Lx('de','of')+' '+wgoal()+' '+Lx('dias','days')}</span></div>
+  <div class="wdays">${wk.map(d=>`<span class="${(S.week[d]||0)>0?'ok':frz(d)?'fz':''} ${d===today?'td':''}" title="${sayDate(d+'T12:00')}">${frz(d)&&!(S.week[d]>0)?I.snow:wdn(d)}</span>`).join('')}</div>
+  <p class="hint" style="margin:8px 0 0">${S.last===today?Lx('Você já estudou hoje.','You already studied today.'):frz(today)?Lx('Hoje está congelado: a sequência não se perde.','Today is frozen: your streak is safe.'):canFrz?Lx('Plantão hoje? Congele o dia e a sequência não se perde','On call today? Freeze the day and keep your streak')+` (${2-freezesUsed()} ${Lx('restantes na semana','left this week')}).`:Lx('Um dia conta quando você faz uma lição ou revisão.','A day counts when you do a lesson or review.')}</p>
+  ${canFrz?`<button class="btn ghost sm" id="frz" style="margin-top:12px">${Lx('Congelar hoje','Freeze today')}</button>`:''}</div>`}
+ ${cur?`<button class="hcard hcont" data-les="${cur}"><span class="hico">${I.path}</span><span class="ftx"><small>${Lx('Continuar trilha','Continue path')} · ${Lx('etapa','stage')} ${eIdx}</small><b>${esc(tx(OWN[cur].l.t))}</b><span class="pbar"><i style="width:${Math.round(eDone/curE.L.length*100)}%;background:${curE.color}"></i></span></span></button>`:''}
  <p class="note" style="margin-top:16px">${L('sample')}</p></div>`;
  shell(h,'hoje');
- if(lastDue!==due){odoRoll(app.querySelector('.hnum .odo'),lastDue==null?0:lastDue);lastDue=due}
+ if(lastDue!==agora){odoRoll(app.querySelector('.hnum .odo'),lastDue==null?0:lastDue);lastDue=agora}
 }
 let lastDue=null,lastXp=null;
 
@@ -1969,6 +1976,7 @@ app.addEventListener('click',e=>{
   const fim=()=>{view=back;toast(Lx('Nota apagada','Note deleted'));render()},m=app.querySelector('main');if(reduceMo()||!m.animate)return fim();
   /* a nota se desfaz como poeira antes de voltar à lista */
   app.inert=true;m.animate([{},{opacity:0,filter:'blur(7px)',transform:'translate(26px,-14px) scale(.98)'}],{duration:380,easing:'ease-in'}).onfinish=()=>{app.inert=false;fim()}}return}
+ if(b.dataset.utog){const k=b.dataset.utog,t0=b.getBoundingClientRect().top;abertas.set(k,b.getAttribute('aria-expanded')!=='true');render();const n=app.querySelector(`[data-utog="${k}"]`);if(n)scrollBy(0,n.getBoundingClientRect().top-t0);return}
  if(b.id==='frz'){S.frz=S.frz||{};S.frz[day(0)]=1;save();toast(Lx('Dia congelado. Bom plantão!','Day frozen. Good shift!'));pendPulse='.wdays .td';return render()}
  if(b.dataset.wgoal){S.wgoal=+b.dataset.wgoal;save();pendPulse=`[data-wgoal="${b.dataset.wgoal}"]`;return render()}
  if(b.dataset.rate!==undefined&&view==='lesson'&&les){const q=+b.dataset.rate;return grade(q>0,q)}
@@ -2071,25 +2079,24 @@ function mesa(){
   return}
  if(!pg)return;
  if(!S.prof||view==='prof'){pg.classList.add('larga');return}
- if(view==='hoje'){const g=s=>pg.querySelector(s),wk=[...pg.querySelectorAll('.hcard')].find(x=>x.querySelector('.wdays'));
+ if(view==='hoje'){const g=s=>pg.querySelector(s),wk=[...pg.querySelectorAll('.hcard')].find(x=>x.querySelector('.wdays')),novo1=[...pg.querySelectorAll('.hcard')].find(x=>x.querySelector('#inisel'));
   const et=frag(`<div class="hcard"><b>${Lx('Etapas do seu nível','Stages of your level')}</b>${etpsHTML()}</div>`);
-  pg.prepend(caixa('hgrid',[caixa('',[g('.andam'),wk,et]),caixa('',[g('.hrev'),g('.ref'),g('.tiles')])]));return}
+  pg.prepend(caixa('hgrid',[caixa('',[g('.andam'),novo1,wk,et]),caixa('',[g('.hrev'),g('.tiles'),g('.ref')])]));return}
  if(['lib','ficha','mg'].includes(view)||(view==='note'&&/^[fm]:/.test(curN))){
   if(view==='mg'||(view==='note'&&curN[0]==='m'))libF='macro';else if(view!=='lib')libF='';
   return mesaLista(m,'lib',libHTML,view==='lib'?null:view==='mg'?curMG:view==='ficha'?curF:curN.replace(/^m:/,''))}
  if(view==='mynotes'||view==='note')return mesaLista(m,'mynotes',notesHTML,view==='note'?curN:null);
  if(view==='bank'){const lado=caixa('dlado',[pg.querySelector('.nfoot'),pg.querySelector('.andam'),pg.querySelector('.daily'),pg.querySelector('[data-nb]').parentNode],'aside'),h=pg.querySelector('h1'),ld=pg.querySelector('.lead');
-  const esq=caixa('',[...pg.children].filter(x=>x!==h&&x!==ld));const f=esq.querySelector('.fl');if(f)f.style.marginTop='0';pg.append(caixa('dois',[esq,lado]));return}
+  const esq=caixa('',[...pg.children].filter(x=>x!==h&&x!==ld));pg.append(caixa('dois',[esq,lado]));return}
  if(view==='examres'){const q=[...pg.children].findIndex(x=>x.classList.contains('qr'));if(q>0){const c=[...pg.children];pg.append(caixa('dois res',[caixa('dlado',c.slice(0,q),'aside'),caixa('',c.slice(q))]))}return}
  if(view==='stats'){const s=pg.querySelector('.setg'),h=s&&s.previousElementSibling,c=[...pg.children],k=c.indexOf(h);if(k>0)pg.append(caixa('dois meio',[caixa('',c.slice(1,k)),caixa('',c.slice(k))]));return}
- if(view==='review'){const c=[...pg.children],k=c.findIndex(x=>x.tagName==='H2');if(k>2)pg.append(caixa('dois meio',[caixa('',c.slice(2,k)),caixa('',c.slice(k))]));return}
  if(view==='premium'){const c=[...pg.children];pg.classList.add('larga');pg.append(caixa('dois meio',[c[0],caixa('',c.slice(1))]));const f=pg.querySelector('.fcard');if(f)f.style.marginTop='0';return}
  pg.classList.add('fina');
 }
 MESA.addEventListener('change',()=>{if(S&&view!=='done')render()});
 addEventListener('resize',()=>{if(view!=='path'||!wide()||!S||!S.prof)return;const sp=app.querySelector('.space');if(sp&&Math.max(3,Math.min(6,Math.floor(sp.clientWidth/165)))!==nCol)render()});
 app.addEventListener('click',e=>{const b=e.target.closest('[data-etp]');
- if(b){const i=+b.dataset.etp,ir=()=>{const u=app.querySelectorAll('.space .uhead')[i];if(u)u.scrollIntoView({behavior:reduceMo()?'auto':'smooth',block:'start'})};if(view!=='path'){view='path';render()}return ir()}
+ if(b){const i=+b.dataset.etp,ir=()=>{const u=app.querySelectorAll('.space .uhead')[i];if(u)u.scrollIntoView({behavior:reduceMo()?'auto':'smooth',block:'start'})};{const e2=etapas()[i];if(e2)abertas.set(e2.L[0].id,true)}view='path';render();return ir()}
  if(wide()&&!e.target.closest('button')){const f=e.target.closest('.fig'),z=f&&f.querySelector('[data-zoom]');if(z)z.click()}});
 ['mouseover','focusin'].forEach(t=>app.addEventListener(t,e=>{if(view!=='path')return;const n=e.target.closest&&e.target.closest('.node');if(n)mostraPrev(n.dataset.les)}));
 /* título da nota muda na lista enquanto se digita */
@@ -2129,7 +2136,7 @@ function limpa(t){let v;try{v=JSON.parse(t)}catch(e){return null}
  s.acc=mapa(v.acc,k=>k==='bank'||U.some(u=>u.id===k),par);
  const ar={};Object.entries(ob(v.aacc)).forEach(([k,y])=>{const [lv,a]=k.split('|'),n=lv+'|'+(lv==='res'?AREANEW[a]||a:a),p=par(y);if(areas.has(n)&&p){const o=ar[n]||[0,0];ar[n]=[o[0]+p[0],o[1]+p[1]]}});s.aacc=ar;
  s.xp=Math.round(num(v.xp,1e8));s.streak=Math.round(num(v.streak,1e5));s.last=dt(v.last)?v.last:null;if(v.wgoal)s.wgoal=Math.min(7,Math.max(3,Math.round(num(v.wgoal,7))));
- if(v.font==='atk')s.font='atk';if(v.vib===0)s.vib=0;if(dt(v.avisou))s.avisou=v.avisou;
+ if(typeof v.ini==='string'&&Object.hasOwn(OWN,v.ini))s.ini=v.ini;if(v.font==='atk')s.font='atk';if(v.vib===0)s.vib=0;if(dt(v.avisou))s.avisou=v.avisou;
  if(v.daily&&dt(v.daily.date))s.daily={date:v.daily.date,lv:v.daily.lv==='grad'?'grad':'res',right:num(v.daily.right,99),n:num(v.daily.n,99)};
  if(Array.isArray(v.rep))s.rep=v.rep.filter(x=>x&&item(String(x.id))&&AVS.concat(REPS).some(q=>q[0]===x.w)&&dt(x.d)).slice(0,2000).map(x=>({id:String(x.id),w:x.w,d:x.d,...(typeof x.n==='string'&&x.n?{n:x.n.slice(0,600)}:{})}));
  s.bank.lv=s.prof==='grad'?'grad':'res';

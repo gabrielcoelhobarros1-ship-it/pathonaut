@@ -146,18 +146,18 @@ window.MACROG=[
  ['Incluir',['Estenda os fragmentos em paralelo sobre papel filtro ou entre esponjas.','Frascos separados (com e sem microcalcificação) vão em cassetes separados.']]]},
 {id:'mg_mama_seg',g:'t',o:'Mama',t:'Mama: setorectomia',sub:'Biópsia excisional e ressecção segmentar',s:[
  ['Receber',['Oriente pelos fios e pela pele, pese e meça. Pinte e fixe a tinta.','Lesão não palpável: o fio metálico marca a área suspeita.']],
- ['Cortar e descrever',['Fatias paralelas a cada 0,5 cm ao longo do maior eixo. Olhe e apalpe cada fatia.','Fibrose, cistos, calcificações e nódulos: duas maiores medidas, cor, consistência, crescimento (expansivo ou infiltrativo), necrose.','Menor distância a cada margem; com várias lesões, a distância entre elas.']],
- ['Amostrar',['Peça menor que 3 cm: inclua tudo.','Maior: fragmentos com a maior medida da lesão e sua relação com as margens e a pele.']]]},
+ ['Cortar e descrever',['Fatias paralelas a cada 0,5 cm ao longo do maior eixo. Olhe e apalpe cada fatia.','Anote o que aparecer: nódulo, cisto, calcificação ou fibrose. Na lesão, registre os dois maiores eixos, a cor, a consistência, se empurra (expansivo) ou infiltra e se tem necrose.','Meça quanto falta da lesão até cada margem, no ponto mais curto. Mais de uma lesão: meça também o espaço entre elas.']],
+ ['Amostrar',['Peça menor que 3 cm: inclua tudo.','Peça maior: comece pela fatia em que a lesão é maior e amostre a lesão junto das margens e da pele.']]]},
 {id:'mg_mama_amp',g:'s',o:'Mama',t:'Mama: ampliação de margens',sub:'Reexcisão',s:[
  ['Cortar e descrever',['Oriente, pese, meça, pinte. Fatias a cada 0,5 cm.','Descreva a cavidade da cirurgia anterior (conteúdo, parede, áreas suspeitas) e a menor distância dela até as margens.']],
  ['Amostrar',['Cortes perpendiculares à cavidade ou à área suspeita, incluindo as margens.']]]},
 {id:'mg_mastect',g:'t',o:'Mama',t:'Mastectomia',sub:'Mastectomia',s:[
  ['Receber',['Oriente, pese e meça. Descreva a pele (medidas, retração, úlcera, cicatriz de biópsia com quadrante e distância da papila) e o complexo areolopapilar (retração, inversão, lesão de Paget).','Pinte e fixe a tinta.']],
- ['Cortar e descrever',['Fatias de 0,5 a 1 cm a partir da base, no menor eixo, sem cortar a pele.','Lesões: duas maiores medidas, cor, consistência, crescimento, necrose, distância às margens e entre elas.']],
- ['Amostrar',['Maior medida da lesão e relação com margens, pele, papila e fáscia.']]]},
+ ['Cortar e descrever',['Fatias de 0,5 a 1 cm a partir da base, no menor eixo, sem cortar a pele.','Para cada lesão, anote os dois maiores eixos, a cor, a consistência, se empurra ou infiltra, se tem necrose e quanto falta até as margens. Mais de uma: meça também o espaço entre elas.']],
+ ['Amostrar',['Comece pela fatia em que a lesão é maior. Depois, a lesão junto das margens, da pele, da papila e da fáscia, quando vierem na peça.']]]},
 {id:'mg_mama_neo',g:'t',o:'Mama',t:'Mama após quimioterapia',sub:'Pós-neoadjuvância',s:[
- ['Cortar e descrever',['Como na mastectomia, mas procure com cuidado áreas de fibrose mal definida: em resposta completa ou quase, o tumor pode nem aparecer.','Meça a menor distância da área às margens.']],
- ['Amostrar',['Use o local e o tamanho do tumor antes do tratamento e inclua um fragmento a cada 1 cm do leito tumoral.','Não achou tumor residual na lâmina? Amostre mais antes de afirmar resposta completa.']]]},
+ ['Cortar e descrever',['Corte como na mastectomia. Se a resposta foi completa ou quase, pode não haver tumor à vista: procure uma área de fibrose sem limite claro.','Meça a menor distância da área às margens.']],
+ ['Amostrar',['Descubra onde o tumor estava e quanto media antes do tratamento. Essa medida define a amostra: um fragmento a cada 1 cm do leito tumoral.','Não achou tumor residual na lâmina? Amostre mais antes de afirmar resposta completa.']]]},
 {id:'mg_gineco',g:'s',o:'Mama',t:'Ginecomastia',sub:'Mama masculina',s:[
  ['Cortar e amostrar',['Pese, meça e corte a cada 0,5 cm.','Um ou dois cassetes do tecido mamário. Com suspeita de lesão, siga a mastectomia.']]]},
 {id:'mg_implante',g:'s',o:'Mama',t:'Implante mamário e cápsula',sub:'Retirada de prótese',s:[
@@ -227,8 +227,8 @@ window.MACROG=[
  ['Descrever',['Tipo de peça e lado; superfície externa; corte homogêneo ou nodular.','Nódulo: lobo e terço, medidas, limites, cápsula (presente, completa, sinais de invasão), sólido ou cístico, coloide, hemorragia, necrose, calcificação.','Vários nódulos: o dominante e qualquer um diferente.']],
  ['Amostrar',['Sem nódulo (Graves, bócio difuso, tireoidite, totalização): três fragmentos de cada lobo e um do istmo.','Nódulo encapsulado com suspeita de neoplasia folicular: toda a cápsula com o parênquima vizinho; o centro de nódulos grandes pode ficar de fora.','Nódulo coloide: dois a três fragmentos. Carcinoma papilar ou medular: inteiro, ou cinco a seis fragmentos, conforme o tamanho.','Use a citologia prévia para guiar. Parênquima restante identificado por lobo e istmo.']]]},
 {id:'mg_baco',fx:'Volume de formol: CAP, 2025.',g:'s',o:'Linfo-hematopoético',t:'Baço',sub:'Esplenectomia',s:[
- ['Receber',['Oriente, pese, meça e isole os linfonodos do hilo.','Fatias de 3 a 5 mm no maior eixo. Não seque nem lave as superfícies de corte.','Fixe em formol a 10% com pelo menos 10 vezes o volume da peça.']],
- ['Descrever',['Cápsula (lisa, rugosa, falsas membranas, lacerações com extensão e profundidade).','Lesões: quantas, tamanho, cor, local, consistência e quanto do baço ocupam. Parênquima restante.']],
+ ['Receber',['Oriente, pese, meça e isole os linfonodos do hilo.','Fatie no maior eixo, a cada 3 a 5 mm. Deixe as faces de corte como estão, sem lavar nem secar.','Fixe em formol a 10% com pelo menos 10 vezes o volume da peça.']],
+ ['Descrever',['Cápsula: lisa ou rugosa, com ou sem falsas membranas. Se houver laceração, meça a extensão e a profundidade.','Lesões: quantas, tamanho, cor, local, consistência e quanto do baço ocupam. Parênquima restante.']],
  ['Amostrar',['Doença hematológica: cada nódulo, ou pelo menos cinco fragmentos se for difuso; parênquima; linfonodos do hilo.','Trauma ou incidental: área lacerada, parênquima normal e linfonodos.']]]},
 {id:'mg_linfonodo',g:'s',o:'Linfo-hematopoético',t:'Linfonodo (suspeita de linfoma)',sub:'Biópsia de linfonodo',s:[
  ['Três coisas que estragam o caso',['Papel ou gaze em linfonodo fresco.','Gastar tudo na congelação: o linfoma se fecha na parafina.','Cortar sem plano um bloco de linfonodos grudados. Chame antes quem vai assinar.']],
